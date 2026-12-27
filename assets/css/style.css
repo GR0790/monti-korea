@@ -107,8 +107,6 @@ ul, ol { margin: 0; padding: 0; }
 .btn-ghost:hover { border-color: var(--navy-800); background: #fbfdfd; }
 .btn-outline-light { background: transparent; border-color: rgba(255, 255, 255, 0.35); color: #fff; }
 .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.6); }
-.btn-wa { background: #1f9d55; color: #fff; }
-.btn-wa:hover { background: #178046; }
 .btn-lg { padding: 0.95rem 1.5rem; font-size: 1rem; border-radius: 12px; }
 .btn-sm { padding: 0.5rem 0.85rem; font-size: 0.84rem; border-radius: 8px; }
 .btn-block { width: 100%; }

@@ -3,13 +3,12 @@
    Small, dependency-free helpers:
    1. Header / mobile navigation
    2. Category "Request Quote" links → pre-select the RFQ category
-   3. RFQ builder (live summary, mailto, WhatsApp, copy)
+   3. RFQ builder (live summary, mailto, copy)
    ========================================================================== */
 (function () {
   'use strict';
 
   var SITE_EMAIL = 'sales@montikorea.com';
-  var WHATSAPP_BASE = 'https://wa.me/821020040790';
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -127,14 +126,10 @@
     if (emailBtn) {
       emailBtn.href = 'mailto:' + SITE_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
     }
-    var waBtn = $('#rfq-wa-btn');
-    if (waBtn) {
-      waBtn.href = WHATSAPP_BASE + '?text=' + encodeURIComponent(text);
-    }
   }
 
   function copyText(text) {
-    function done() { toast('RFQ text copied — paste it into your email or WhatsApp.'); }
+    function done() { toast('RFQ text copied — paste it into your email.'); }
     function fallback() {
       var area = document.createElement('textarea');
       area.value = text;

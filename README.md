@@ -22,7 +22,7 @@ Deployed to GitHub Pages with the custom domain **https://montikorea.com/** (rep
 | `robots.txt`, `sitemap.xml` | Crawl rules + 5-URL sitemap on `https://montikorea.com/` |
 | `CNAME` | `montikorea.com` — GitHub Pages custom domain |
 | `assets/css/style.css` | Design system (navy / slate / emerald light-mode B2B), responsive breakpoints at 1040 / 920 / 680 / 560 px |
-| `assets/js/main.js` | Mobile nav, category → RFQ category pre-selection, RFQ builder (mailto / WhatsApp / copy) — no external JS libraries |
+| `assets/js/main.js` | Mobile nav, category → RFQ category pre-selection, RFQ builder (mailto / copy) — no external JS libraries |
 | `assets/img/` | `logo.svg`, `favicon.svg` (custom monogram), `hero-illustration.webp`, `inspection-illustration.webp` (original artwork generated for this site), `og-image.png` (1200×630, rendered from `_source/og-template.html`) |
 | `_source/build.py` | Static site generator: categories, FAQ, page templates, JSON-LD, sitemap, robots, CNAME |
 | `_source/content/*.html` | Guide article bodies (edit here, then rebuild) |
@@ -50,7 +50,7 @@ No individual SKU/product list is published — trade prices, stock and compatib
 - Official email: **sales@montikorea.com** (topbar, footer, RFQ mailto, Organization JSON-LD)
 - Business: **Monti Korea** · Business Reg. No. **203-25-41656** · **Siheung-si, Gyeonggi-do, South Korea** (no unit/floor detail shown)
 - Official eBay store: **https://www.ebay.com/str/montikorea** — **100% Positive Feedback · 789+ Items Sold**
-- WhatsApp (no phone number displayed on the site): https://wa.me/821020040790
+- Published contact channels: official email **sales@montikorea.com** and the 24h RFQ form only — no phone number and no messaging-app link are published on the site
 
 ## 4. Build
 
@@ -64,7 +64,7 @@ Everything that needs an absolute URL (canonical, `og:url`, `og:image`, JSON-LD,
 
 ## 5. JSON-LD structure
 
-- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, `sameAs` eBay store + WhatsApp, contactPoint — no phone number), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
+- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, `sameAs` eBay store only, contactPoint — no phone number), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
 - `catalog.html` — `Service` (same OfferCatalog) + `BreadcrumbList`
 - each guide — `Article` (`headline`, `description`, dates, author/publisher Organization, image, mainEntityOfPage) + `BreadcrumbList`
 
@@ -89,7 +89,8 @@ What it checks:
 - required facts on every page: `sales@montikorea.com`, `203-25-41656`, `Siheung-si, Gyeonggi-do, South Korea`, eBay store link + `100% Positive Feedback · 789+ Items Sold`
 - category-based site: **0** `.sku-card` elements, no "Reference Catalog / verified SKUs" wording; exactly **5** `.category-card` on index and catalog
 - `robots.txt` + `sitemap.xml` on `https://montikorea.com/`; `CNAME` == `montikorea.com`
-- Interaction: catalog category cards each carry What we handle (4+ bullets) / Typical buyers / MOQ & Consolidation / Request Quote; jump links; `catalog.html` Request Quote → `index.html?cat=auto#rfq` with category pre-selected; home category click pre-selects and toasts; RFQ fill (category, part/BOM list, quantity, country, terms, buyer) → preview text, `mailto:sales@montikorea.com` and WhatsApp hrefs; copy to clipboard; reset
+- Zero messaging-app or phone-number strings anywhere on every page or in `assets/js/main.js` + `assets/css/style.css` (checked per page, HTML + visible text; see `_source/verify_site.py` for the forbidden-pattern list)
+- Interaction: catalog category cards each carry What we handle (4+ bullets) / Typical buyers / MOQ & Consolidation / Request Quote; jump links; `catalog.html` Request Quote → `index.html?cat=auto#rfq` with category pre-selected; home category click pre-selects and toasts; RFQ fill (category, part/BOM list, quantity, country, terms, buyer) → preview text, `mailto:sales@montikorea.com` href; copy to clipboard; reset
 - Mobile: menu toggle, no horizontal overflow (0 px) on index, catalog and guide
 
 Screenshots (local only, in this folder):
@@ -112,7 +113,7 @@ The site is fully static; there is **no server-side form handler** and nothing i
 - Fields: Sourcing category (select) · Part numbers / model names / BOM list (textarea) · Estimated quantity · Destination country · Incoterms · Shipping method · Company · Contact · Email · Notes
 - **Open Email Draft** → `mailto:sales@montikorea.com?subject=RFQ — Monti Korea …&body=…`
 - **Copy RFQ Text** → clipboard (with fallback)
-- **Send on WhatsApp** → `https://wa.me/821020040790?text=…`
+- No other send channels: the RFQ panel offers only the mailto email draft and copy-to-clipboard; the site publishes no phone number or messaging-app link.
 - Category cards → `Request Quote` link `index.html?cat=<key>#rfq`; on the index page the script pre-selects the category and scrolls to the form.
 - Replies: the page states “quote within 24h (KST) on Korean business days”.
 
