@@ -50,7 +50,7 @@ No individual SKU/product list is published — trade prices, stock and compatib
 - Official email: **sales@montikorea.com** (topbar, footer, RFQ mailto, Organization JSON-LD)
 - Business: **Monti Korea** · Business Reg. No. **203-25-41656** · **Siheung-si, Gyeonggi-do, South Korea** (no unit/floor detail shown)
 - Official eBay store: **https://www.ebay.com/str/montikorea** — **100% Positive Feedback · 789+ Items Sold**
-- WhatsApp / phone: +82 10-2004-0790
+- WhatsApp (no phone number displayed on the site): https://wa.me/821020040790
 
 ## 4. Build
 
