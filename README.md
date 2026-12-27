@@ -19,7 +19,11 @@ Deployed to GitHub Pages with the custom domain **https://montikorea.com/** (rep
 | `guides/korean-appliance-filters-b2b-sourcing.html` | Guide: Samsung air-purifier filters & LG DIOS water filters (860 vs 870 series, set quantities, sizes, packing weight, checklist) |
 | `guides/eu-small-batch-korea-b2b-import-guide.html` | Guide: EU import rules in 2026 (€3 duty per item from 1 Jul 2026, €2 handling fee from 1 Nov 2026, IOSS, EORI, GPSR, EU–Korea FTA origin declaration) |
 | `guides/korean-auto-parts-oem-sourcing-guide.html` | Guide: Hyundai Mobis part numbers (LH/RH), VIN / build-date checks, freight, paperwork |
-| `robots.txt`, `sitemap.xml` | Crawl rules + 5-URL sitemap on `https://montikorea.com/` |
+| `guides/korean-cosmetics-kbeauty-b2b-wholesale-guide.html` | Guide: K-beauty & clinic skincare wholesale (MOQ, batch/expiry, CPNP/EU, UK SCPN, GCC/AU/NA notifications, consolidation) + FAQ |
+| `guides/korea-power-tools-industrial-b2b-sourcing.html` | Guide: Korea-spec power tools & industrial equipment (220V/60Hz, model-code checks, chargers & lithium batteries, packing, HS codes) + FAQ |
+| `guides/korea-product-sourcing-agent-b2b-guide.html` | Guide: independent Korea B2B sourcing agent for any Korean-made product (RFQ fields, two-stage fees, inspection, consolidation, export documents) + FAQ |
+| `llms.txt` | AI-crawler site summary (llmstxt.org format): 5 categories, custom sourcing, 6 guide URLs, shipping/regions, contact facts |
+| `robots.txt`, `sitemap.xml` | Crawl rules + 8-URL sitemap on `https://montikorea.com/` |
 | `CNAME` | `montikorea.com` — GitHub Pages custom domain |
 | `assets/css/style.css` | Design system (navy / slate / emerald light-mode B2B), responsive breakpoints at 1040 / 920 / 680 / 560 px |
 | `assets/js/main.js` | Mobile nav, category → RFQ category pre-selection, RFQ builder (mailto / copy) — no external JS libraries |
@@ -48,8 +52,8 @@ No individual SKU/product list is published — trade prices, stock and compatib
 ## 3. Required trust / contact facts (rendered on every page)
 
 - Official email: **sales@montikorea.com** (topbar, footer, RFQ mailto, Organization JSON-LD)
-- Business: **Monti Korea** · Business Reg. No. **203-25-41656** · **Siheung-si, Gyeonggi-do, South Korea** (no unit/floor detail shown)
-- B2B trust points only: Korean business registration no. 203-25-41656, Siheung-based desk, unit-by-unit inspection in Korea, full export documentation — no marketplace store link or sales-count figures (eBay store removed 27 Dec 2026)
+- Business: **Monti Korea** · Business Reg. No. **203-25-41656** · **South Korea** (no city/region, no unit/floor detail shown)
+- B2B trust points only: Korean business registration no. 203-25-41656, Korea-based desk, unit-by-unit inspection in Korea, full export documentation — no marketplace store link or sales-count figures (eBay store removed 27 Dec 2026)
 - Published contact channels: official email **sales@montikorea.com** and the 24h RFQ form only — no phone number and no messaging-app link are published on the site
 
 ## 4. Build
@@ -64,9 +68,10 @@ Everything that needs an absolute URL (canonical, `og:url`, `og:image`, JSON-LD,
 
 ## 5. JSON-LD structure
 
-- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, contactPoint — no phone number, no `sameAs`), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
+- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, addressCountry `KR`, Business Registration No. 203-25-41656, contactPoint — no phone number, no `sameAs`), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion), `BreadcrumbList`
 - `catalog.html` — `Service` (same OfferCatalog) + `BreadcrumbList`
-- each guide — `Article` (`headline`, `description`, dates, author/publisher Organization, image, mainEntityOfPage) + `BreadcrumbList`
+- each guide — `Article` (`headline`, `description`, dates, author/publisher Organization, image, mainEntityOfPage) + `BreadcrumbList`; the three new guides add `FAQPage` matching their visible FAQ accordion
+- every page also carries a regional export section (EU · UK · Middle East/UAE-GCC · Australia & NZ · North America; documents, preferential origin, FedEx/DHL/EMS/LCL) and a guide cross-link mesh
 
 ## 6. Verification & screenshots
 
@@ -82,14 +87,16 @@ Last run result: **errors: 0 · warnings: 0 · ALL CHECKS PASSED** (see `_source
 
 What it checks:
 
-- HTTP 200 for all 5 pages and every internal link / asset; every `#fragment` anchor exists in its target page
+- HTTP 200 for all 8 pages and every internal link / asset; every `#fragment` anchor exists in its target page
 - zero console errors, page errors and failed requests; no duplicate `id`s; all `<img>` have `alt`; all images load
 - title / description / canonical uniqueness, `og:url` == canonical, canonical on `https://montikorea.com/`, title ≤ 75 / description ≤ 165 chars
-- JSON-LD parses; required types per page; `FAQPage` text equals the visible FAQ; `Service` OfferCatalog lists the 5 categories; Organization carries email / reg no. / Siheung-si address
-- required facts on every page: `sales@montikorea.com`, `203-25-41656`, `Siheung-si, Gyeonggi-do, South Korea`
+- JSON-LD parses; required types per page; `FAQPage` text equals the visible FAQ; `Service` OfferCatalog lists the 5 categories; Organization carries email / reg no. / `addressCountry: KR` (no locality/region)
+- required facts on every page: `sales@montikorea.com`, `203-25-41656`, `South Korea`; zero city/region location wording anywhere (desk introduced simply as South Korea / Korea-based)
+- regional section keywords on every page (European Union, United Kingdom, Middle East, Australia, North America; FedEx, DHL, EMS, LCL) and internal guide link mesh (index/catalog → all 6 guides; each guide → other 5 + index + catalog)
+- `llms.txt` exists with 5 category URLs, 6 guide URLs, home/catalog URLs, contact facts and 0 forbidden strings
 - zero eBay / retail-track wording on every page (visible text + HTML) and in the static assets: `ebay`, `789+`, `Positive Feedback`, `Items Sold` → 0 hits
 - category-based site: **0** `.sku-card` elements, no "Reference Catalog / verified SKUs" wording; exactly **5** `.category-card` on index and catalog
-- `robots.txt` + `sitemap.xml` on `https://montikorea.com/`; `CNAME` == `montikorea.com`
+- `robots.txt` + `sitemap.xml` on `https://montikorea.com/` (8 HTML URLs); `CNAME` == `montikorea.com`
 - Zero messaging-app or phone-number strings anywhere on every page or in `assets/js/main.js` + `assets/css/style.css` (checked per page, HTML + visible text; see `_source/verify_site.py` for the forbidden-pattern list)
 - Interaction: catalog category cards each carry What we handle (4+ bullets) / Typical buyers / MOQ & Consolidation / Request Quote; jump links; `catalog.html` Request Quote → `index.html?cat=auto#rfq` with category pre-selected; home category click pre-selects and toasts; RFQ fill (category, part/BOM list, quantity, country, terms, buyer) → preview text, `mailto:sales@montikorea.com` href; copy to clipboard; reset
 - Mobile: menu toggle, no horizontal overflow (0 px) on index, catalog and guide
