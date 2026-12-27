@@ -1,11 +1,12 @@
 # Monti Korea — English B2B Sourcing & Export website
 
 Static, dependency-free website for **Monti Korea** (Korean B2B Sourcing & Export Desk).
-Built 2026-12-27. Deployed to GitHub Pages: `https://gr0790.github.io/monti-korea/` (repo `GR0790/monti-korea`, branch `main`, `/ (root)`).
+Category-based since 27 Dec 2026: the site describes **five core sourcing categories** instead of a fixed SKU list.
+Deployed to GitHub Pages with the custom domain **https://montikorea.com/** (repo `GR0790/monti-korea`, branch `main`, `/ (root)`).
 
-- Live URL assumed by `canonical` / Open Graph / `sitemap.xml` / JSON-LD:
-  `https://gr0790.github.io/monti-korea/`
-- Suggested repo name: `monti-korea` (GitHub Pages from the folder root).
+- Live URL assumed by `canonical` / Open Graph / `sitemap.xml` / JSON-LD: `https://montikorea.com/`
+- DNS: Cloudflare (free plan) — A `@` ×4 → GitHub Pages IPs, CNAME `www` → `gr0790.github.io`, DNS only; Email Routing forwards `sales@montikorea.com` → `benzman0790@gmail.com`.
+- `CNAME` at the repo root contains `montikorea.com` (required by GitHub Pages for the custom domain).
 
 ---
 
@@ -13,180 +14,131 @@ Built 2026-12-27. Deployed to GitHub Pages: `https://gr0790.github.io/monti-kore
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Landing page: hero, trust facts, 4 sourcing pillars, 6 featured verified SKUs, 4-step two-stage model, inspection & documents, guides, **RFQ builder** (`#rfq`), **Export FAQ** (`#faq`, 9 Q&As) |
-| `catalog.html` | Filterable / searchable **Reference Catalog** — 16 verified SKUs + "Custom Sourcing" card, quote list drawer (localStorage) |
-| `guides/korean-appliance-filters-b2b-sourcing.html` | Guide: Samsung CFX air-purifier filters & LG DIOS water filters (860 vs 870 series, set counts, sizes, packing weight, checklist) |
+| `index.html` | Landing page: hero, trust facts, **Core Sourcing Categories** (5 category cards), How It Works (4-step two-stage model), inspection & documents, guides, **RFQ builder** (`#rfq`), **Export FAQ** (`#faq`, 10 Q&As) |
+| `catalog.html` | **Sourcing Categories & Capabilities** (path kept for link compatibility): 5 detailed category cards (What we handle / Typical buyers / MOQ & Consolidation / Request Quote), capabilities, guides, CTA |
+| `guides/korean-appliance-filters-b2b-sourcing.html` | Guide: Samsung air-purifier filters & LG DIOS water filters (860 vs 870 series, set quantities, sizes, packing weight, checklist) |
 | `guides/eu-small-batch-korea-b2b-import-guide.html` | Guide: EU import rules in 2026 (€3 duty per item from 1 Jul 2026, €2 handling fee from 1 Nov 2026, IOSS, EORI, GPSR, EU–Korea FTA origin declaration) |
 | `guides/korean-auto-parts-oem-sourcing-guide.html` | Guide: Hyundai Mobis part numbers (LH/RH), VIN / build-date checks, freight, paperwork |
-| `robots.txt`, `sitemap.xml` | Crawl rules + 5-URL sitemap (base URL is configurable, see §3) |
+| `robots.txt`, `sitemap.xml` | Crawl rules + 5-URL sitemap on `https://montikorea.com/` |
+| `CNAME` | `montikorea.com` — GitHub Pages custom domain |
 | `assets/css/style.css` | Design system (navy / slate / emerald light-mode B2B), responsive breakpoints at 1040 / 920 / 680 / 560 px |
-| `assets/js/main.js` | Mobile nav, quote list (localStorage), RFQ builder (mailto / WhatsApp / copy), catalog filter + search — no external JS libraries |
-| `assets/img/` | `logo.svg`, `favicon.svg` (custom monogram), `hero-illustration.webp`, `inspection-illustration.webp` (original artwork generated for this site with the `images` command), `og-image.png` (1200×630, rendered from `_source/og-template.html`) |
-| `_source/build.py` | Static site generator: product data, FAQ, page templates, JSON-LD, sitemap, robots |
+| `assets/js/main.js` | Mobile nav, category → RFQ category pre-selection, RFQ builder (mailto / WhatsApp / copy) — no external JS libraries |
+| `assets/img/` | `logo.svg`, `favicon.svg` (custom monogram), `hero-illustration.webp`, `inspection-illustration.webp` (original artwork generated for this site), `og-image.png` (1200×630, rendered from `_source/og-template.html`) |
+| `_source/build.py` | Static site generator: categories, FAQ, page templates, JSON-LD, sitemap, robots, CNAME |
 | `_source/content/*.html` | Guide article bodies (edit here, then rebuild) |
 | `_source/verify_site.py` | Automated verification + screenshot script (Playwright + local HTTP server) |
 | `_source/verify-report.txt` | Output of the last verification run (0 errors, 0 warnings) |
 | `_source/make_og.py`, `_source/og-template.html` | Re-render `assets/img/og-image.png` |
-| `preview-*.png` | Screenshots produced by `verify_site.py` (see §6) |
+| `preview-*.png` | Screenshots produced by `verify_site.py` (local only, gitignored) |
 
-## 2. Local preview
+## 2. Five core sourcing categories (single source of truth: `CATEGORIES` in `_source/build.py`)
+
+| # | Key | Category | What we handle (summary) | Typical buyers |
+| --- | --- | --- | --- | --- |
+| 01 | `auto` | Automotive OEM & Aftermarket Parts | Hyundai · Kia · Genesis — Genuine MOBIS parts, sensors, modules, exterior/interior components; VIN-verified compatibility | Workshops, parts distributors, collision shops, online parts sellers |
+| 02 | `appliance` | Home Appliance Genuine Filters & Parts | Samsung (BESPOKE Cube Air etc.), LG (DIOS/PuriCare water & air filters), genuine OEM consumables | Appliance parts resellers, e-commerce sellers, property managers |
+| 03 | `tools` | Power Tools & Industrial Supplies | Milwaukee, Makita, DeWalt Korea-spec tools, replacement parts, workshop consumables | Tool distributors, workshops, construction suppliers |
+| 04 | `beauty` | K-Beauty & Clinic Wholesale | Korean dermatology/aesthetic clinic skincare & salon lines; export-ready HS code & commercial invoice | Clinic/spa suppliers, cosmetics distributors, salon chains |
+| 05 | `custom` | Custom Korean Brand & B2B Sourcing | Any Korea-based manufacturer/distributor item via part number, URL or BOM list | Brand owners, importers, procurement teams |
+
+Each card renders: **What we handle** (bullets), **Typical buyers**, **MOQ & Consolidation**, and a **Request Quote** link that pre-selects the category in the RFQ form (`index.html?cat=<key>#rfq`).
+
+No individual SKU/product list is published — trade prices, stock and compatibility are confirmed in the written quotation.
+
+## 3. Required trust / contact facts (rendered on every page)
+
+- Official email: **sales@montikorea.com** (topbar, footer, RFQ mailto, Organization JSON-LD)
+- Business: **Monti Korea** · Business Reg. No. **203-25-41656** · **Siheung-si, Gyeonggi-do, South Korea** (no unit/floor detail shown)
+- Official eBay store: **https://www.ebay.com/str/montikorea** — **100% Positive Feedback · 789+ Items Sold**
+- WhatsApp / phone: +82 10-2004-0790
+
+## 4. Build
 
 ```bash
 cd work/monti-korea-b2b
-python3 -m http.server 8000
-# open http://localhost:8000/
-```
-
-No build step is needed to view the site — `index.html`, `catalog.html` and `guides/*.html` are plain static files.
-
-## 3. Base URL / custom domain
-
-Everything that needs an absolute URL (canonical, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`) is generated from one setting:
-
-```bash
-python3 _source/build.py                 # default: https://gr0790.github.io/monti-korea/
+python3 _source/build.py                                   # default base URL: https://montikorea.com/
 python3 _source/build.py --base-url https://montikorea.com/
 ```
 
-After changing the base URL:
+Everything that needs an absolute URL (canonical, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`) is generated from the one `--base-url` setting; `CNAME` is written from the same host. A rebuild also resets `CNAME` to the host in `--base-url`, so always build with the custom-domain URL for deployment.
 
-1. Re-run `_source/build.py --base-url …`
-2. Update the expected host in `_source/verify_site.py` (two places: the `robots.txt` Sitemap check and the `sitemap.xml` path check) and re-run it.
-3. If a custom domain is attached in GitHub Pages → Settings → Pages, add a `CNAME` file with the bare domain and enable “Enforce HTTPS”.
+## 5. JSON-LD structure
 
-## 4. Publishing (live on GitHub Pages)
+- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, telephone, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, `sameAs` eBay store + WhatsApp, contactPoint), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
+- `catalog.html` — `Service` (same OfferCatalog) + `BreadcrumbList`
+- each guide — `Article` (`headline`, `description`, dates, author/publisher Organization, image, mainEntityOfPage) + `BreadcrumbList`
 
-Live at **https://gr0790.github.io/monti-korea/** from `GR0790/monti-korea` (`main` branch, `/ (root)`, Public).
-
-Only the static web assets are in the repo. `_source/` (build scripts / guide sources / verification script) and `preview-*.png` stay local and are listed in `.gitignore` — they are not deployed.
-
-To update the live site after a change:
-
-```bash
-# from work/monti-korea-b2b/
-python3 _source/build.py      # only if you edited _source/
-git add -A && git commit -m "…" && git push
-# GitHub Pages rebuilds automatically within ~1 minute
-```
-
-Next: submit `https://gr0790.github.io/monti-korea/sitemap.xml` in Google Search Console (and Bing Webmaster Tools). No analytics or tracking scripts are included — add one deliberately if wanted.
-
-## 5. Verified product data (the catalog's single source of truth)
-
-All 16 SKUs live in `PRODUCTS` inside `_source/build.py`. They were extracted **only** from the verified eBay sourcing notes:
-
-- `ebay/오늘의-리스팅-추천-2026-12-25.md`
-- `ebay/오늘의-리스팅-추천-2026-12-26.md`
-- `ebay/오늘의-리스팅-추천-2026-12-27.md`
-
-| # | SKU / Part No. | Item | Category | Origin | Specs checked |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `CFX-J170D` | Samsung BESPOKE Cube 67/114㎡ Lower Filter Set (16 models) | Air purifier filter | **Confirm at quote** | 25 Dec 2026 |
-| 2 | `DCL180Z` | Makita 18V LXT Cordless Vacuum — bare tool | Power tool | China | 25 Dec 2026 |
-| 3 | `CFX-F100D` | Samsung BlueSky 4000 All-in-One Filter (4 models) | Air purifier filter | **Confirm at quote** | 25 Dec 2026 |
-| 4 | `CFX-A100D` | Samsung BlueSky 1000/3000 (20㎡) All-in-One Filter (4 models) | Air purifier filter | **Confirm at quote** | 25 Dec 2026 |
-| 5 | `82481L1000` | Hyundai Sonata DN8 Front Door Module RH (power window regulator) | Auto OEM (Hyundai Mobis) | **Confirm at quote** | 25 Dec 2026 |
-| 6 | `CFX-J1705D` | Samsung BESPOKE Cube Air 123㎡ Lower Filter Set — 870 series (6 models) | Air purifier filter | Korea | 26 Dec 2026 |
-| 7 | `DPJ180Z` | Makita 18V LXT Biscuit Joiner — bare tool | Power tool | China | 26 Dec 2026 |
-| 8 | `CFX-H1705D` | Samsung BESPOKE Cube Air 123㎡ Upper / 106㎡ / 53㎡ Filter Set — 870 series (11 models) | Air purifier filter | Korea | 26 Dec 2026 |
-| 9 | `ADQ73753310` | LG DIOS Refrigerator Water Filter — 1st Stage Pre-Carbon Block (24 models) | Refrigerator filter | Korea | 26 Dec 2026 |
-| 10 | `82471L1000` | Hyundai Sonata DN8 Front Door Module LH | Auto OEM (Hyundai Mobis) | **Confirm at quote** | 26 Dec 2026 |
-| 11 | `CFX-J1605D` | Samsung BESPOKE Cube Air 123㎡ Lower Filter Set — 860 series (10 models) | Air purifier filter | Korea | 27 Dec 2026 |
-| 12 | `M12 FIW2F12-0X` | Milwaukee M12 FUEL 1/2″ Impact Wrench III — bare tool | Power tool | China | 27 Dec 2026 |
-| 13 | `CFX-H1005D` | Samsung BESPOKE Cube Air 106/53㎡ Antibacterial Filter Set — 860 series (14 models) | Air purifier filter | Korea | 27 Dec 2026 |
-| 14 | `ADQ73753311` | LG DIOS Refrigerator Water Filter — 2nd Stage UF Membrane | Refrigerator filter | Korea | 27 Dec 2026 |
-| 15 | `ADQ73753312` | LG DIOS Refrigerator Water Filter — 3rd Stage Post-Carbon | Refrigerator filter | Korea | 27 Dec 2026 |
-| 16 | `99140GI500` | Hyundai Ioniq 5 Rear Corner Radar Unit LH (built from 5 Mar 2024, excl. Ioniq 5 N) | Auto OEM (Hyundai Mobis) | Korea (Aptiv SRR5) | 27 Dec 2026 |
-
-**Accuracy rules applied**
-
-- No price is published (trade prices are quoted per RFQ; sourcing notes' internal buy prices/margins are never shown).
-- Fields not printed on the Korean supplier listing are shown as **“Confirm at quote”** (origin for 5 SKUs) rather than guessed.
-- No fabricated testimonials, review counts, customer names or “N+ part numbers” statistics.
-- No retailer photos, watermarked images or brand logos — only original SVG artwork / generated illustrations created for this site.
-- MOQ is shown as *Typical MOQ: 4+ pcs · mixed cartons OK* and labelled indicative; the exact MOQ is confirmed in the quotation.
-- Every card shows the date the specs were checked (`Specs checked …`).
-
-**Adding or editing a SKU**: edit the `PRODUCTS` list (or `FAQ`, `GUIDES`) in `_source/build.py`, then run `python3 _source/build.py`. Never add a SKU without a verified source note; use `origin=None` to print “Confirm at quote”.
-
-## 6. SEO implementation
-
-- Semantic HTML5, one `<h1>` per page, skip link, labelled forms, `aria-current` on navigation.
-- Unique `<title>` (≤ 65 chars) and meta description (≤ 155 chars) per page; `<link rel="canonical">`; `meta robots` (`index, follow, max-image-preview:large`).
-- Open Graph (`og:type`, `og:site_name`, `og:locale`, `og:title`, `og:description`, `og:url`, `og:image` 1200×630 + width/height/alt) and Twitter `summary_large_image` tags.
-- JSON-LD (all validated by `verify_site.py`):
-  - `index.html` — `Organization` (name, logo, email, telephone, Siheung/Gyeonggi-do address, Business Registration No. 203-25-41656, contactPoint), `WebSite`, `FAQPage` (9 Q&As — text identical to the visible accordion)
-  - `catalog.html` — `ItemList` (16 `Product`s with `sku`, `mpn`, `brand`, `category`, `description`, `countryOfOrigin` where verified) + `BreadcrumbList`
-  - each guide — `Article` (`headline`, `description`, dates, author/publisher Organization, image, mainEntityOfPage) + `BreadcrumbList`
-- `robots.txt` (allows all + Sitemap line) and `sitemap.xml` (5 URLs, lastmod 2026-12-27).
-- Internal linking: pillar cards → `catalog.html?cat=…`; SKU anchors `catalog.html#sku-…`; guides cross-link each other and the RFQ.
-- Static, fast: 2 WebP illustrations (39 KB + 77 KB), 1 CSS file, 1 JS file (~11 KB), no JS frameworks. Inter + Manrope are loaded from Google Fonts with system-font fallbacks.
-
-## 7. Verification & screenshots
+## 6. Verification & screenshots
 
 `_source/verify_site.py` starts a local HTTP server and runs headless Chromium (Playwright).
 
 ```bash
 export LD_LIBRARY_PATH=/workspace/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64:/workspace/.libs/root/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
 python3 _source/verify_site.py
+python3 _source/make_og.py     # after editing og-template.html (same LD_LIBRARY_PATH)
 ```
 
-Last run result: **errors: 0 · warnings: 0 · ALL CHECKS PASSED**
+Last run result: **errors: 0 · warnings: 0 · ALL CHECKS PASSED** (see `_source/verify-report.txt`).
 
 What it checks:
 
 - HTTP 200 for all 5 pages and every internal link / asset; every `#fragment` anchor exists in its target page
 - zero console errors, page errors and failed requests; no duplicate `id`s; all `<img>` have `alt`; all images load
-- title / description / canonical uniqueness, `og:url` == canonical, title ≤ 75 / description ≤ 165 chars
-- JSON-LD parses; required types per page; `FAQPage` text equals the visible FAQ; `ItemList` has 16 complete Products
-- `robots.txt` + `sitemap.xml` complete and consistent with canonicals
-- Interaction: exact-SKU search (`cfx-h1005d` → 1 result), model-code search (`AX123B870SSD`), keyword search, multi-token search, category filters, `?cat=auto`, `#sku-…` anchor, empty state + clear
-- Quote flow: `+ Add to Quote` ×2 → localStorage `monti_korea_rfq_v1` → quote bar → drawer → qty +1 → persists across reload → “Continue to RFQ” → textarea pre-filled (2 lines) → form fill → preview text + `mailto:` + WhatsApp href updated → copy to clipboard → reset clears form and list
-- Home page featured “Add to Quote” → RFQ textarea pre-fill
+- title / description / canonical uniqueness, `og:url` == canonical, canonical on `https://montikorea.com/`, title ≤ 75 / description ≤ 165 chars
+- JSON-LD parses; required types per page; `FAQPage` text equals the visible FAQ; `Service` OfferCatalog lists the 5 categories; Organization carries email / reg no. / eBay `sameAs` / Siheung-si address
+- required facts on every page: `sales@montikorea.com`, `203-25-41656`, `Siheung-si, Gyeonggi-do, South Korea`, eBay store link + `100% Positive Feedback · 789+ Items Sold`
+- category-based site: **0** `.sku-card` elements, no "Reference Catalog / verified SKUs" wording; exactly **5** `.category-card` on index and catalog
+- `robots.txt` + `sitemap.xml` on `https://montikorea.com/`; `CNAME` == `montikorea.com`
+- Interaction: catalog category cards each carry What we handle (4+ bullets) / Typical buyers / MOQ & Consolidation / Request Quote; jump links; `catalog.html` Request Quote → `index.html?cat=auto#rfq` with category pre-selected; home category click pre-selects and toasts; RFQ fill (category, part/BOM list, quantity, country, terms, buyer) → preview text, `mailto:sales@montikorea.com` and WhatsApp hrefs; copy to clipboard; reset
 - Mobile: menu toggle, no horizontal overflow (0 px) on index, catalog and guide
 
-Screenshots (all in this folder):
+Screenshots (local only, in this folder):
 
 | File | View |
 | --- | --- |
 | `preview-desktop.png` | 1440×900 — home hero (top of page) |
-| `preview-desktop-full.png` | 1440×9863 — full home page |
-| `preview-catalog.png` | 1440×900 — catalog header, toolbar, quote bar (2 items added) |
-| `preview-catalog-full.png` | 1440×5823 — full catalog |
-| `preview-catalog-drawer.png` | catalog with quote drawer open |
+| `preview-desktop-full.png` | full home page |
+| `preview-catalog.png` | 1440×900 — Sourcing Categories & Capabilities hero |
+| `preview-catalog-full.png` | full catalog page |
 | `preview-rfq.png` | RFQ form + live summary panel |
-| `preview-guide.png` | filters guide top (article layout + TOC) |
-| `preview-mobile.png` | 390×844 @2x — home hero |
-| `preview-mobile-full.png` | 390 px wide, stitched full home page |
+| `preview-guide.png` | appliance filters guide top (article layout + TOC) |
+| `preview-mobile.png`, `preview-mobile-full.png` | 390×844 @2x — home hero, stitched full home page |
 | `preview-mobile-catalog.png`, `preview-mobile-menu.png`, `preview-mobile-guide.png` | mobile catalog, open nav menu, EU guide |
 
-(Chromium caps a single screenshot at ~16,384 px, so the long mobile page is stitched from viewport tiles; the header is made `position: static` only inside that stitched capture.)
-
-## 8. RFQ behaviour (important for the user)
+## 7. RFQ behaviour
 
 The site is fully static; there is **no server-side form handler** and nothing is sent automatically.
 
-- `+ Add to Quote` stores `{sku, name, qty}` in `localStorage` (`monti_korea_rfq_v1`) — per browser, not shared between devices.
-- On `index.html#rfq` the textarea is pre-filled with `PART NUMBER / PRODUCT, N qty` lines (editable).
-- **Open Email Draft** → `mailto:benzman0790@gmail.com?subject=RFQ — Monti Korea …&body=…`
+- Fields: Sourcing category (select) · Part numbers / model names / BOM list (textarea) · Estimated quantity · Destination country · Incoterms · Shipping method · Company · Contact · Email · Notes
+- **Open Email Draft** → `mailto:sales@montikorea.com?subject=RFQ — Monti Korea …&body=…`
 - **Copy RFQ Text** → clipboard (with fallback)
 - **Send on WhatsApp** → `https://wa.me/821020040790?text=…`
+- Category cards → `Request Quote` link `index.html?cat=<key>#rfq`; on the index page the script pre-selects the category and scrolls to the form.
 - Replies: the page states “quote within 24h (KST) on Korean business days”.
 
-If you later want a real server-side form (e.g. Formspree / Google Apps Script / Cloudflare Worker), replace the `<form id="rfq-form">` action and keep `buildRfqText()` as the payload.
+## 8. Publishing & custom domain
+
+```bash
+cd work/monti-korea-b2b
+python3 _source/build.py --base-url https://montikorea.com/
+git add -A && git commit -m "…" && git push     # GitHub Pages rebuilds within ~1 minute
+```
+
+- Repo: `GR0790/monti-korea` (Public, `main` / `/ (root)`).
+- GitHub Pages → Settings → Pages: Custom domain `montikorea.com`; HTTPS enforced after the certificate is issued.
+- Cloudflare DNS (zone `montikorea.com`, Free): A `@` 185.199.108.153 · 185.199.109.153 · 185.199.110.153 · 185.199.111.153; CNAME `www` → `gr0790.github.io` (DNS only). Email Routing: MX route1/2/3.mx.cloudflare.net + SPF + DKIM; custom address `sales@montikorea.com` → `benzman0790@gmail.com`.
+- Sitemap to submit in Google Search Console / Bing Webmaster Tools: `https://montikorea.com/sitemap.xml`.
 
 ## 9. Guide facts and sources (checked 27 Dec 2026)
 
-- **EU low-value parcels**: €150 customs duty exemption removed 1 July 2026; temporary flat customs duty €3 per item (per tariff line/category) for consignments ≤ €150 until 1 July 2028; EU-wide €2-per-item handling fee on distance sales from 1 November 2026; IOSS €150 threshold removal agreed Nov 2026, applies with the EU Customs Data Hub (1 July 2028); GPSR (EU) 2023/988 applicable since 13 Dec 2024 (EU responsible economic operator). Sources linked in the guide: Council of the EU, European Commission Taxation & Customs Union, Access2Markets.
-- **EU–Korea FTA**: proof of origin is an **origin declaration made out by the exporter** (not a chamber-of-commerce certificate); any exporter up to €6,000 consignment value, approved exporter above; no proof required for small packages up to €500; valid 12 months. Source: Access2Markets EU–South Korea FTA page and the Protocol on Rules of Origin.
-- **Volumetric weight**: Korea Post EMS / international parcel post divide by 6,000; DHL/FedEx/UPS by 5,000 (guide says to check the carrier’s own divisor).
+- **EU low-value parcels**: €150 customs duty exemption removed 1 July 2026; temporary flat customs duty €3 per item (per tariff line/category) for consignments ≤ €150 until 1 July 2028; EU-wide €2-per-item handling fee on distance sales from 1 November 2026; IOSS €150 threshold removal agreed Nov 2026, applies with the EU Customs Data Hub (1 July 2028); GPSR (EU) 2023/988 applicable since 13 Dec 2024. Sources linked in the guide: Council of the EU, European Commission Taxation & Customs Union, Access2Markets.
+- **EU–Korea FTA**: proof of origin is an **origin declaration made out by the exporter** (not a chamber-of-commerce certificate); any exporter up to €6,000 consignment value, approved exporter above; no proof required for small packages up to €500; valid 12 months.
+- **Volumetric weight**: Korea Post EMS / international parcel post divide by 6,000; DHL/FedEx/UPS by 5,000.
 - Guide article copy is in `_source/content/guide-*.html`; edit there and rebuild.
 
 ## 10. Open items / sensible next steps
 
-1. ~~Create the GitHub repo and enable Pages~~ — done: `GR0790/monti-korea`, GitHub Pages `main` / root → https://gr0790.github.io/monti-korea/
-2. Optionally connect a custom domain and rebuild with `--base-url` (§3).
-3. Submit the sitemap in Google Search Console once live; check indexing after ~1 week.
-4. Future catalog additions: add newly verified SKUs from the daily eBay research notes (e.g. the sibling LG `ADQ73753312` is already included; other CFX part numbers need verified specs before adding).
-5. Real order photos (owned by Monti Korea, no logos/watermarks from other sellers) could later replace or accompany the catalog cards — only use photos the user holds the rights to.
-6. If a real form backend or a “Quote request received” thank-you page is wanted later, it is a small addition on top of the existing RFQ builder.
+1. ~~Connect the custom domain~~ — done: Cloudflare DNS + GitHub Pages custom domain `montikorea.com`; `CNAME` in repo.
+2. Submit `https://montikorea.com/sitemap.xml` in Google Search Console once the domain is live; check indexing after ~1 week.
+3. Optional: switch Cloudflare records to Proxied + SSL Full (strict) after GitHub Pages has issued its certificate — verify the site still serves HTTPS before leaving it on.
+4. If a real form backend is wanted later (Formspree / Google Apps Script / Cloudflare Worker), replace the `<form id="rfq-form">` action and keep `buildRfqText()` as the payload.

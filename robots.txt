@@ -1,7 +1,7 @@
 # Monti Korea — Korean B2B Sourcing & Export Desk
-# Base URL: https://gr0790.github.io/monti-korea/
-# If you connect a custom domain, update the Sitemap line (or rerun: python3 _source/build.py --base-url https://yourdomain.com/)
+# Base URL: https://montikorea.com/
+# To switch domains, rerun: python3 _source/build.py --base-url https://yourdomain.com/
 User-agent: *
 Allow: /
 
-Sitemap: https://gr0790.github.io/monti-korea/sitemap.xml
+Sitemap: https://montikorea.com/sitemap.xml
