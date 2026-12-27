@@ -1,3 +1,5 @@
 # Local-only build sources, verification scripts and screenshots — not deployed.
 _source/
 preview-*.png
+# Internal cold-email playbook — keep out of the public site repo.
+cold-email-package.md

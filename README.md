@@ -64,7 +64,7 @@ Everything that needs an absolute URL (canonical, `og:url`, `og:image`, JSON-LD,
 
 ## 5. JSON-LD structure
 
-- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, telephone, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, `sameAs` eBay store + WhatsApp, contactPoint), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
+- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, `sameAs` eBay store + WhatsApp, contactPoint — no phone number), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
 - `catalog.html` — `Service` (same OfferCatalog) + `BreadcrumbList`
 - each guide — `Article` (`headline`, `description`, dates, author/publisher Organization, image, mainEntityOfPage) + `BreadcrumbList`
 
