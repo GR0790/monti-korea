@@ -49,7 +49,7 @@ No individual SKU/product list is published — trade prices, stock and compatib
 
 - Official email: **sales@montikorea.com** (topbar, footer, RFQ mailto, Organization JSON-LD)
 - Business: **Monti Korea** · Business Reg. No. **203-25-41656** · **Siheung-si, Gyeonggi-do, South Korea** (no unit/floor detail shown)
-- Official eBay store: **https://www.ebay.com/str/montikorea** — **100% Positive Feedback · 789+ Items Sold**
+- B2B trust points only: Korean business registration no. 203-25-41656, Siheung-based desk, unit-by-unit inspection in Korea, full export documentation — no marketplace store link or sales-count figures (eBay store removed 27 Dec 2026)
 - Published contact channels: official email **sales@montikorea.com** and the 24h RFQ form only — no phone number and no messaging-app link are published on the site
 
 ## 4. Build
@@ -64,7 +64,7 @@ Everything that needs an absolute URL (canonical, `og:url`, `og:image`, JSON-LD,
 
 ## 5. JSON-LD structure
 
-- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, `sameAs` eBay store only, contactPoint — no phone number), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
+- `index.html` — `Organization` (name, logo, email `sales@montikorea.com`, Siheung-si / Gyeonggi-do address, Business Registration No. 203-25-41656, contactPoint — no phone number, no `sameAs`), `WebSite`, `Service` (provider, areaServed, availableChannel, `hasOfferCatalog` → `OfferCatalog` with 5 `Offer` → `Service` categories), `FAQPage` (10 Q&As — text identical to the visible accordion)
 - `catalog.html` — `Service` (same OfferCatalog) + `BreadcrumbList`
 - each guide — `Article` (`headline`, `description`, dates, author/publisher Organization, image, mainEntityOfPage) + `BreadcrumbList`
 
@@ -85,8 +85,9 @@ What it checks:
 - HTTP 200 for all 5 pages and every internal link / asset; every `#fragment` anchor exists in its target page
 - zero console errors, page errors and failed requests; no duplicate `id`s; all `<img>` have `alt`; all images load
 - title / description / canonical uniqueness, `og:url` == canonical, canonical on `https://montikorea.com/`, title ≤ 75 / description ≤ 165 chars
-- JSON-LD parses; required types per page; `FAQPage` text equals the visible FAQ; `Service` OfferCatalog lists the 5 categories; Organization carries email / reg no. / eBay `sameAs` / Siheung-si address
-- required facts on every page: `sales@montikorea.com`, `203-25-41656`, `Siheung-si, Gyeonggi-do, South Korea`, eBay store link + `100% Positive Feedback · 789+ Items Sold`
+- JSON-LD parses; required types per page; `FAQPage` text equals the visible FAQ; `Service` OfferCatalog lists the 5 categories; Organization carries email / reg no. / Siheung-si address
+- required facts on every page: `sales@montikorea.com`, `203-25-41656`, `Siheung-si, Gyeonggi-do, South Korea`
+- zero eBay / retail-track wording on every page (visible text + HTML) and in the static assets: `ebay`, `789+`, `Positive Feedback`, `Items Sold` → 0 hits
 - category-based site: **0** `.sku-card` elements, no "Reference Catalog / verified SKUs" wording; exactly **5** `.category-card` on index and catalog
 - `robots.txt` + `sitemap.xml` on `https://montikorea.com/`; `CNAME` == `montikorea.com`
 - Zero messaging-app or phone-number strings anywhere on every page or in `assets/js/main.js` + `assets/css/style.css` (checked per page, HTML + visible text; see `_source/verify_site.py` for the forbidden-pattern list)
