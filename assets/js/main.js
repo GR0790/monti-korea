@@ -246,12 +246,13 @@
 
   function buildRfqPayload() {
     var company = fieldVal('rfq-company');
+    var keyEl = rfqForm ? rfqForm.querySelector('input[name="access_key"]') : null;
     return {
-      _subject: 'RFQ — Monti Korea' + (company ? ' — ' + company : ''),
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: fieldVal('rfq-email'),
-      _honey: '',
+      access_key: keyEl ? keyEl.value : '',
+      subject: 'RFQ — Monti Korea' + (company ? ' — ' + company : ''),
+      from_name: 'Monti Korea Website RFQ',
+      email: fieldVal('rfq-email'),
+      botcheck: false,
       category: categoryLabel() || '—',
       items: itemsTextarea ? itemsTextarea.value.trim() : '',
       quantity: fieldVal('rfq-quantity'),
@@ -260,7 +261,6 @@
       shipping_method: fieldVal('rfq-shipping'),
       company: company || '—',
       contact_name: fieldVal('rfq-contact'),
-      email: fieldVal('rfq-email'),
       notes: fieldVal('rfq-notes') || '—',
       source_page: window.location.pathname,
       page_url: window.location.href
@@ -276,23 +276,27 @@
     }
     hideRfqStatus();
     var honey = document.getElementById('rfq-honey');
-    if (honey && honey.value) { showRfqSuccess(); return; } // honeypot filled → pretend success, send nothing
+    if (honey && honey.checked) { showRfqSuccess(); return; } // bot checked the honeypot → pretend success, send nothing
+    if (honey && honey.type !== 'checkbox' && honey.value) { showRfqSuccess(); return; }
     var payload = buildRfqPayload();
     var sourcePage = payload.source_page;
+    var endpoint = rfqForm.getAttribute('action') || 'https://api.web3forms.com/submit';
     setRfqSending(true);
-    fetch('https://formsubmit.co/ajax/' + SITE_EMAIL, {
+    fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (res) {
-      return res.json().catch(function () { return {}; });
-    }).then(function (data) {
+      return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data }; });
+    }).then(function (r) {
       setRfqSending(false);
-      if (data && String(data.success) === 'true') {
+      var data = r.data || {};
+      var ok = r.ok && (data.success === true || String(data.success) === 'true');
+      if (ok) {
         showRfqSuccess();
         trackLead(sourcePage);
       } else {
-        var detail = (data && data.message) ? String(data.message) : '';
+        var detail = data.message ? String(data.message) : '';
         showRfqStatus('Your request could not be sent automatically. Please try again in a moment, or use the “Open Email Draft” button to send it from your own email app.' + (detail ? ' (' + detail + ')' : ''));
       }
     }).catch(function () {
@@ -365,6 +369,13 @@
       categorySelect.value = urlCat;
     }
   }
+
+  // No-JS fallback: Web3Forms redirects back to ?rfq=sent#rfq → show the confirmation state
+  try {
+    if (rfqForm && new URLSearchParams(window.location.search).get('rfq') === 'sent') {
+      showRfqSuccess();
+    }
+  } catch (err) {}
 
   /* ------------------------------------------------------------------
      Initial paint

@@ -699,11 +699,12 @@
           <p class="lead">Choose a category, then paste part numbers, model names or your BOM list with quantities and your destination country. Submit the form and your request goes straight to our desk — written quote within 24 hours (KST).</p>
         </div>
         <div class="rfq-grid">
-          <form class="rfq-form" id="rfq-form" action="https://formsubmit.co/sales@montikorea.com" method="POST">
-            <input type="hidden" name="_subject" value="RFQ — Monti Korea B2B Sourcing">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" id="rfq-honey" class="rfq-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <form class="rfq-form" id="rfq-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="2b30b525-b542-471d-aa86-59e840929cba">
+            <input type="hidden" name="subject" value="RFQ — Monti Korea B2B Sourcing">
+            <input type="hidden" name="from_name" value="Monti Korea Website RFQ">
+            <input type="hidden" name="redirect" value="https://montikorea.com/?rfq=sent#rfq">
+            <input type="checkbox" name="botcheck" id="rfq-honey" class="rfq-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="rfq-fields" id="rfq-fields">
             <h3>Your request</h3>
             <p class="form-hint">Fields marked <span class="req">*</span> help us reply with a useful quote. We use these details only to prepare your quotation — see our <a href="privacy.html">Privacy Policy</a>.</p>
