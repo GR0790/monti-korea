@@ -38,6 +38,7 @@
 - [Request a Quote (24h RFQ)](https://montikorea.com/index.html#rfq): send part numbers, model codes, Korean store links or a BOM list with quantity and destination country.
 - [How it works](https://montikorea.com/index.html#how-it-works): two-stage upfront quote — Stage 1 goods + sourcing fee, Stage 2 actual shipping after packing and weighing.
 - [Export FAQ](https://montikorea.com/index.html#faq): MOQ, payment, inspection photos, export documents, duties and shipping.
+- [Privacy Policy](https://montikorea.com/privacy.html): how Monti Korea collects, uses and protects the information you send through the RFQ form, email and analytics cookies.
 
 ## Shipping, documents & destination regions
 

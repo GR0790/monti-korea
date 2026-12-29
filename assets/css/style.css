@@ -705,3 +705,48 @@ details.fits summary:hover { text-decoration: underline; text-underline-offset: 
 .prose .related-guides li { background: #fff; border: 1px solid var(--slate-200); border-radius: 12px; padding: 12px 15px; font-size: 0.92rem; line-height: 1.6; }
 .prose .related-guides a { font-weight: 700; }
 .prose .faq-list { max-width: none; }
+
+/* ---------- RFQ submit states (direct form submission, 2026-12-29) ---------- */
+.rfq-honey { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 4px 0 12px; }
+.form-submit-note { font-size: 0.78rem; color: var(--slate-500); line-height: 1.45; max-width: 34ch; }
+.form-status { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; line-height: 1.55; background: var(--amber-100); color: var(--amber-700); border: 1px solid #f0d3ac; }
+.form-status a { color: inherit; font-weight: 700; text-decoration: underline; }
+.rfq-success { padding: 4px 0 6px; }
+.rfq-success-icon { width: 46px; height: 46px; border-radius: 50%; background: var(--emerald-100); color: var(--emerald-700); display: grid; place-items: center; margin-bottom: 14px; }
+.rfq-success-icon svg { width: 26px; height: 26px; }
+.rfq-success h3 { font-size: 1.28rem; margin-bottom: 8px; }
+.rfq-success p { font-size: 0.95rem; color: var(--slate-600); line-height: 1.65; margin-bottom: 10px; }
+.rfq-success .rfq-success-sub { font-size: 0.84rem; color: var(--slate-500); }
+.rfq-success a { color: var(--emerald-700); font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
+.rfq-success-actions { margin-top: 14px; }
+.form-hint a { color: var(--emerald-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Footer privacy link / cookie settings ---------- */
+.footer-bottom a, .footer-link-btn { color: #93a8ba; text-decoration: underline; text-underline-offset: 2px; }
+.footer-bottom a:hover, .footer-link-btn:hover { color: #fff; }
+.footer-link-btn { background: none; border: 0; padding: 0; font-size: inherit; line-height: inherit; cursor: pointer; }
+
+/* ---------- Cookie / analytics consent banner ---------- */
+.cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: #0a2136; color: #d7e3ec; border-top: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 -10px 30px rgba(4, 15, 25, 0.35); }
+.cookie-banner[hidden] { display: none; }
+.cookie-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; }
+.cookie-banner p { margin: 0; font-size: 0.82rem; line-height: 1.55; max-width: 720px; color: #c3d3e0; }
+.cookie-banner p strong { color: #fff; }
+.cookie-banner a { color: #7fe0b8; text-decoration: underline; text-underline-offset: 2px; }
+.cookie-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cookie-banner .btn-ghost { background: transparent; border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+.cookie-banner .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.7); }
+body.has-cookie-banner { padding-bottom: 86px; }
+
+/* ---------- Legal page (privacy) ---------- */
+.legal-page { padding: 6px 0 72px; }
+.legal-page h2 { scroll-margin-top: 96px; }
+.legal-page a { color: var(--emerald-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 680px) {
+  .cookie-banner-inner { padding-block: 12px; }
+  .cookie-banner-actions { width: 100%; }
+  .cookie-banner-actions .btn { flex: 1 1 0; }
+  body.has-cookie-banner { padding-bottom: 132px; }
+}

@@ -29,14 +29,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  
+  <script>
+    /* Google Consent Mode v2 defaults + gtag integration point (Monti Korea) */
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.MK_ANALYTICS = { ga4: '', ads: '', adsLabel: '' };
+    (function () {
+      var stored = null;
+      try { stored = window.localStorage.getItem('mk_consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      if (stored === 'granted') {
+        gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      }
+      gtag('js', new Date());
+    })();
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Independent Korea B2B Sourcing Agent for Any Korean-Made Product",
   "description": "How an independent Korea sourcing agent works: send a model name, part number, Korean store link or BOM list — 24h quote, inspection, consolidation and export.",
-  "datePublished": "2026-12-27",
-  "dateModified": "2026-12-27",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
   "inLanguage": "en",
   "author": {
     "@type": "Organization",
@@ -193,7 +217,7 @@
         <p class="article-deck">Automotive parts and appliance filters are where we started, not where we stop. If it is made or sold in Korea, a model name, part number, Korean shopping-mall link or BOM list is enough for us to source it, inspect it, consolidate it and export it for your business.</p>
         <div class="article-meta">
           <span>By Monti Korea Sourcing Desk</span><span class="dot"></span>
-          <span>Updated 27 December 2026</span><span class="dot"></span>
+          <span>Updated 29 December 2026</span><span class="dot"></span>
           <span>12 min read</span>
         </div>
       </header>
@@ -417,6 +441,7 @@
             <li><a href="../index.html#how-it-works">How It Works</a></li>
             <li><a href="../index.html#rfq">Request a Quote</a></li>
             <li><a href="../index.html#faq">FAQ</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -456,12 +481,21 @@
         <p>Customs and trade rules referenced in our guides are general information, not legal, tax or customs advice.</p>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Monti Korea. All rights reserved.</span>
+        <span>© 2026 Monti Korea. All rights reserved. · <a href="../privacy.html">Privacy Policy</a> · <button type="button" class="footer-link-btn" id="cookie-settings-btn">Cookie settings</button></span>
         <span>South Korea · Business Reg. No. 203-25-41656</span>
         <span>24h written quote (KST) · Full export documents</span>
       </div>
     </div>
   </footer>
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden>
+    <div class="container cookie-banner-inner">
+      <p><strong>Cookies &amp; analytics.</strong> We use Google Analytics and Google Ads cookies to measure how buyers use this site. You can accept or reject them — the site works either way. See our <a href="../privacy.html">Privacy Policy</a>.</p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-cookie-choice="denied">Reject analytics</button>
+        <button type="button" class="btn btn-primary btn-sm" data-cookie-choice="granted">Accept analytics</button>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../assets/js/main.js" defer></script>
 </body>

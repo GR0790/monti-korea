@@ -29,6 +29,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  
+  <script>
+    /* Google Consent Mode v2 defaults + gtag integration point (Monti Korea) */
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.MK_ANALYTICS = { ga4: '', ads: '', adsLabel: '' };
+    (function () {
+      var stored = null;
+      try { stored = window.localStorage.getItem('mk_consent'); } catch (e) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      if (stored === 'granted') {
+        gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      }
+      gtag('js', new Date());
+    })();
+  </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -412,15 +436,20 @@
         <div class="section-head">
           <p class="eyebrow">Request for Quotation</p>
           <h2 id="rfq-title">Send your Hyundai, Kia or Genesis part list. Get a quote within 24 hours (KST).</h2>
-          <p class="lead">Paste part numbers, model names or a VIN with quantities and your destination country. Nothing is sent until you open the email draft generated from this form.</p>
+          <p class="lead">Paste part numbers, model names or a VIN with quantities and your destination country. Submit the form and we reply with a written quote within 24 hours (KST).</p>
         </div>
         <div class="rfq-grid">
-          <form class="rfq-form" id="rfq-form" action="mailto:sales@montikorea.com" method="post" enctype="text/plain">
+          <form class="rfq-form" id="rfq-form" action="https://formsubmit.co/sales@montikorea.com" method="POST">
+            <input type="hidden" name="_subject" value="RFQ — Monti Korea B2B Sourcing">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" id="rfq-honey" class="rfq-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="rfq-fields" id="rfq-fields">
             <h3>Your request</h3>
-            <p class="form-hint">Fields marked <span class="req">*</span> help us reply with a useful quote. This static form builds the request for you — it does not submit anywhere by itself.</p>
+            <p class="form-hint">Fields marked <span class="req">*</span> help us reply with a useful quote. We use these details only to prepare your quotation — see our <a href="privacy.html">Privacy Policy</a>.</p>
             <div class="field">
               <label for="rfq-category">Sourcing category <span class="req">*</span></label>
-              <select id="rfq-category" name="category">
+              <select id="rfq-category" name="category" required>
                 <option value="">Select a category…</option>
               <option value="auto" selected>Automotive OEM &amp; Aftermarket Parts</option>
               <option value="appliance">Home Appliance Genuine Filters &amp; Parts</option>
@@ -432,17 +461,17 @@
             </div>
             <div class="field">
               <label for="rfq-items">Part numbers / model names / BOM list <span class="req">*</span></label>
-              <textarea id="rfq-items" name="items" rows="7" placeholder="82481L1000 / Sonata DN8 Front Door Module RH, 2 pcs&#10;99140GI500 / Ioniq 5 Rear Corner Radar LH, 4 pcs&#10;VIN: KMHL14JA0RA000000"></textarea>
+              <textarea id="rfq-items" name="items" rows="7" placeholder="82481L1000 / Sonata DN8 Front Door Module RH, 2 pcs&#10;99140GI500 / Ioniq 5 Rear Corner Radar LH, 4 pcs&#10;VIN: KMHL14JA0RA000000" required></textarea>
               <span class="sub" id="rfq-list-hint">One line per item: part number or model name / description, quantity — or paste a BOM list or Korean store links.</span>
             </div>
             <div class="form-row">
               <div class="field">
                 <label for="rfq-quantity">Estimated quantity <span class="req">*</span></label>
-                <input id="rfq-quantity" name="quantity" type="text" placeholder="e.g. 20 pcs · 2 cartons · 1 pallet">
+                <input id="rfq-quantity" name="quantity" type="text" placeholder="e.g. 20 pcs · 2 cartons · 1 pallet" required>
               </div>
               <div class="field">
                 <label for="rfq-country">Destination country <span class="req">*</span></label>
-                <input id="rfq-country" name="country" type="text" autocomplete="country-name" placeholder="e.g. Germany">
+                <input id="rfq-country" name="country" type="text" autocomplete="country-name" placeholder="e.g. Germany" required>
               </div>
             </div>
             <div class="form-row">
@@ -474,32 +503,48 @@
               </div>
               <div class="field">
                 <label for="rfq-contact">Contact name <span class="req">*</span></label>
-                <input id="rfq-contact" name="contact" type="text" autocomplete="name" placeholder="Full name">
+                <input id="rfq-contact" name="contact" type="text" autocomplete="name" placeholder="Full name" required>
               </div>
             </div>
             <div class="field">
               <label for="rfq-email">Email <span class="req">*</span></label>
-              <input id="rfq-email" name="email" type="email" autocomplete="email" placeholder="you@company.com">
+              <input id="rfq-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
             </div>
             <div class="field">
               <label for="rfq-notes">Notes (optional)</label>
               <textarea id="rfq-notes" name="notes" rows="3" placeholder="VIN / model codes, destination city or port, target price, packing instructions…"></textarea>
             </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary btn-lg" id="rfq-submit">Send RFQ Request</button>
+              <span class="form-submit-note">Sent directly to our desk at sales@montikorea.com · written quote within 24 hours on Korean business days (KST).</span>
+            </div>
+            <div class="form-status" id="rfq-status" role="alert" hidden></div>
             <div class="form-foot">
               <button type="button" class="btn btn-ghost btn-sm" id="rfq-reset">Clear form</button>
               <span class="direct">Prefer to write directly? <a href="mailto:sales@montikorea.com">sales@montikorea.com</a></span>
+            </div>
+            </div>
+            <div class="rfq-success" id="rfq-success" role="status" aria-live="polite" hidden>
+              <div class="rfq-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.4 2.7 2.7L16.2 9.4"/></svg></div>
+              <h3>Request received — thank you.</h3>
+              <p>Your RFQ has been sent to the Monti Korea sourcing desk. We will reply by email within 24 hours on Korean business days (KST).</p>
+              <p class="rfq-success-sub">Didn’t hear from us, or need to add a file? Email <a href="mailto:sales@montikorea.com">sales@montikorea.com</a>.</p>
+              <div class="rfq-success-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="rfq-another">Send another request</button>
+              </div>
             </div>
           </form>
 
           <aside class="rfq-preview" aria-label="Generated RFQ summary">
             <h3>Your RFQ summary</h3>
-            <p class="preview-sub">Updates as you type. Send it by email, or copy the summary into your own message.</p>
+            <p class="preview-sub">Updates as you type. It is sent with your request, or copy it into your own message.</p>
             <pre id="rfq-preview-body" tabindex="0" aria-live="polite"></pre>
             <div class="rfq-actions">
-              <a class="btn btn-primary" id="rfq-email-btn" href="mailto:sales@montikorea.com">Open Email Draft (mailto)</a>
+              <button class="btn btn-primary" type="submit" form="rfq-form" id="rfq-submit-2">Send RFQ Request</button>
+              <a class="btn btn-outline-light" id="rfq-email-btn" href="mailto:sales@montikorea.com">Open Email Draft instead (mailto)</a>
               <button class="btn btn-outline-light" type="button" id="rfq-copy-btn">Copy RFQ Text</button>
             </div>
-            <p class="static-note">This is a static website: the Email button opens your own email app with the text above filled in, and Copy copies it to your clipboard. Nothing is transmitted from this page.</p>
+            <p class="static-note">The Send button transmits this form directly to sales@montikorea.com. If you prefer your own email app, the Email Draft button opens it with the same text filled in, and Copy places it on your clipboard.</p>
             <div class="rfq-direct">
               <span>Email: <a href="mailto:sales@montikorea.com">sales@montikorea.com</a></span>
               <span>Hours: Mon–Fri, 09:00–18:00 KST · quotes within 24h on business days</span>
@@ -606,7 +651,7 @@
         <div><span class="chip chip-custom">Auto Parts</span></div>
         <h3><a href="guides/korean-auto-parts-oem-sourcing-guide.html">Sourcing Genuine Hyundai, Kia &amp; Genesis Parts from Korea</a></h3>
         <p>Reading Mobis part numbers (LH/RH), confirming fit by VIN and build date, and planning freight for bulky or fragile parts.</p>
-        <div class="guide-meta"><span>Updated 27 December 2026</span><span class="sep"></span><span>6 min read</span></div>
+        <div class="guide-meta"><span>Updated 29 December 2026</span><span class="sep"></span><span>6 min read</span></div>
       </article>
 
         </div>
@@ -632,6 +677,7 @@
             <li><a href="index.html#how-it-works">How It Works</a></li>
             <li><a href="index.html#rfq">Request a Quote</a></li>
             <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -671,12 +717,21 @@
         <p>Customs and trade rules referenced in our guides are general information, not legal, tax or customs advice.</p>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Monti Korea. All rights reserved.</span>
+        <span>© 2026 Monti Korea. All rights reserved. · <a href="privacy.html">Privacy Policy</a> · <button type="button" class="footer-link-btn" id="cookie-settings-btn">Cookie settings</button></span>
         <span>South Korea · Business Reg. No. 203-25-41656</span>
         <span>24h written quote (KST) · Full export documents</span>
       </div>
     </div>
   </footer>
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent" hidden>
+    <div class="container cookie-banner-inner">
+      <p><strong>Cookies &amp; analytics.</strong> We use Google Analytics and Google Ads cookies to measure how buyers use this site. You can accept or reject them — the site works either way. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-cookie-choice="denied">Reject analytics</button>
+        <button type="button" class="btn btn-primary btn-sm" data-cookie-choice="granted">Accept analytics</button>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/js/main.js" defer></script>
 </body>

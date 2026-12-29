@@ -110,6 +110,8 @@
       lines.push('NOTES');
       lines.push(notes);
     }
+    lines.push('');
+    lines.push('Source page: ' + window.location.pathname);
     return lines.join('\n');
   }
 
@@ -147,27 +149,198 @@
     } else { fallback(); }
   }
 
-  if (rfqForm) {
-    rfqForm.addEventListener('input', updateRfqPreview);
-    rfqForm.addEventListener('change', updateRfqPreview);
-    rfqForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var emailBtn = $('#rfq-email-btn');
-      if (emailBtn) window.location.href = emailBtn.getAttribute('href');
+  /* ------------------------------------------------------------------
+     4. Cookie consent banner + analytics events
+     (Google Consent Mode v2: gtag() is defined in <head>; IDs live in
+     window.MK_ANALYTICS and are filled in _source/build.py)
+     ------------------------------------------------------------------ */
+  var CONSENT_KEY = 'mk_consent';
+  var cookieBanner = $('#cookie-banner');
+
+  function storedConsent() {
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+  function showCookieBanner(show) {
+    if (!cookieBanner) return;
+    cookieBanner.hidden = !show;
+    document.body.classList.toggle('has-cookie-banner', !!show);
+  }
+  function applyConsent(choice) {
+    try { window.localStorage.setItem(CONSENT_KEY, choice); } catch (e) {}
+    if (typeof window.gtag === 'function') {
+      var state = choice === 'granted' ? 'granted' : 'denied';
+      window.gtag('consent', 'update', {
+        ad_storage: state, ad_user_data: state, ad_personalization: state, analytics_storage: state
+      });
+    }
+    showCookieBanner(false);
+  }
+  if (cookieBanner) {
+    if (!storedConsent()) showCookieBanner(true);
+    $$('[data-cookie-choice]').forEach(function (btn) {
+      btn.addEventListener('click', function () { applyConsent(btn.getAttribute('data-cookie-choice')); });
+    });
+  }
+  var cookieSettingsBtn = $('#cookie-settings-btn');
+  if (cookieSettingsBtn) cookieSettingsBtn.addEventListener('click', function () { showCookieBanner(true); });
+
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+  function trackLead(sourcePage) {
+    track('generate_lead', { event_category: 'rfq', source_page: sourcePage });
+    var a = window.MK_ANALYTICS || {};
+    if (a.ads && a.adsLabel && typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', { send_to: a.ads + '/' + a.adsLabel, event_category: 'rfq' });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     5. RFQ form — real submission via the FormSubmit AJAX endpoint
+     ------------------------------------------------------------------ */
+  var rfqStatus = $('#rfq-status');
+  var rfqSuccess = $('#rfq-success');
+  var rfqFields = $('#rfq-fields');
+  var rfqAnother = $('#rfq-another');
+  var rfqSubmitBtns = $$('#rfq-submit, #rfq-submit-2');
+  var rfqStarted = false;
+
+  function setRfqSending(sending) {
+    rfqSubmitBtns.forEach(function (btn) { btn.disabled = sending; });
+    var submitBtn = $('#rfq-submit');
+    if (submitBtn) submitBtn.textContent = sending ? 'Sending…' : 'Send RFQ Request';
+  }
+  function hideRfqStatus() {
+    if (!rfqStatus) return;
+    rfqStatus.hidden = true;
+    rfqStatus.textContent = '';
+  }
+  function showRfqStatus(msg) {
+    if (!rfqStatus) return;
+    rfqStatus.textContent = msg;
+    rfqStatus.hidden = false;
+  }
+  function showRfqSuccess() {
+    hideRfqStatus();
+    rfqSubmitBtns.forEach(function (btn) { btn.disabled = true; });
+    var asideBtn = $('#rfq-submit-2');
+    if (asideBtn) asideBtn.hidden = true;
+    if (rfqFields) rfqFields.hidden = true;
+    if (rfqSuccess) {
+      rfqSuccess.hidden = false;
+      try { rfqSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+  }
+  function showRfqAgain() {
+    if (rfqSuccess) rfqSuccess.hidden = true;
+    if (rfqFields) rfqFields.hidden = false;
+    var asideBtn = $('#rfq-submit-2');
+    if (asideBtn) asideBtn.hidden = false;
+    setRfqSending(false);
+    if (rfqForm) rfqForm.reset();
+    hideRfqStatus();
+    updateRfqPreview();
+    var cat = $('#rfq-category');
+    if (cat) cat.focus({ preventScroll: true });
+  }
+
+  function buildRfqPayload() {
+    var company = fieldVal('rfq-company');
+    return {
+      _subject: 'RFQ — Monti Korea' + (company ? ' — ' + company : ''),
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: fieldVal('rfq-email'),
+      _honey: '',
+      category: categoryLabel() || '—',
+      items: itemsTextarea ? itemsTextarea.value.trim() : '',
+      quantity: fieldVal('rfq-quantity'),
+      destination_country: fieldVal('rfq-country'),
+      incoterms: fieldVal('rfq-incoterms'),
+      shipping_method: fieldVal('rfq-shipping'),
+      company: company || '—',
+      contact_name: fieldVal('rfq-contact'),
+      email: fieldVal('rfq-email'),
+      notes: fieldVal('rfq-notes') || '—',
+      source_page: window.location.pathname,
+      page_url: window.location.href
+    };
+  }
+
+  function submitRfq(e) {
+    if (e) e.preventDefault();
+    if (!rfqForm) return;
+    if (rfqForm.checkValidity && !rfqForm.checkValidity()) {
+      if (rfqForm.reportValidity) rfqForm.reportValidity();
+      return;
+    }
+    hideRfqStatus();
+    var honey = document.getElementById('rfq-honey');
+    if (honey && honey.value) { showRfqSuccess(); return; } // honeypot filled → pretend success, send nothing
+    var payload = buildRfqPayload();
+    var sourcePage = payload.source_page;
+    setRfqSending(true);
+    fetch('https://formsubmit.co/ajax/' + SITE_EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; });
+    }).then(function (data) {
+      setRfqSending(false);
+      if (data && String(data.success) === 'true') {
+        showRfqSuccess();
+        trackLead(sourcePage);
+      } else {
+        var detail = (data && data.message) ? String(data.message) : '';
+        showRfqStatus('Your request could not be sent automatically. Please try again in a moment, or use the “Open Email Draft” button to send it from your own email app.' + (detail ? ' (' + detail + ')' : ''));
+      }
+    }).catch(function () {
+      setRfqSending(false);
+      showRfqStatus('Your request could not be sent automatically — please check your connection and try again, or use the “Open Email Draft” button to send it from your own email app.');
     });
   }
 
+  if (rfqForm) {
+    rfqForm.addEventListener('input', updateRfqPreview);
+    rfqForm.addEventListener('change', updateRfqPreview);
+    rfqForm.addEventListener('input', function () {
+      if (!rfqStarted) {
+        rfqStarted = true;
+        track('rfq_form_start', { source_page: window.location.pathname });
+      }
+    });
+    rfqForm.addEventListener('submit', submitRfq);
+  }
+  if (rfqAnother) rfqAnother.addEventListener('click', showRfqAgain);
+
   var copyBtn = $('#rfq-copy-btn');
-  if (copyBtn) copyBtn.addEventListener('click', function () { copyText(buildRfqText()); });
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    copyText(buildRfqText());
+    track('rfq_copy_click', { source_page: window.location.pathname });
+  });
 
   var resetBtn = $('#rfq-reset');
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
       if (rfqForm) rfqForm.reset();
+      hideRfqStatus();
       updateRfqPreview();
       toast('Form cleared');
     });
   }
+
+  var rfqEmailBtn = $('#rfq-email-btn');
+  if (rfqEmailBtn) {
+    rfqEmailBtn.addEventListener('click', function () {
+      track('rfq_email_click', { source_page: window.location.pathname });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+    if (!link || link.id === 'rfq-email-btn') return;
+    track('mailto_click', { source_page: window.location.pathname });
+  });
 
   // Category "Request Quote" links: on the index page pre-select the category and scroll to the form.
   document.addEventListener('click', function (e) {
