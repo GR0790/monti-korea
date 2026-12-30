@@ -94,8 +94,8 @@
     lines.push(itemText || '(list your part numbers, model names or BOM here)');
     lines.push('');
     lines.push('QUANTITY & DESTINATION');
-    lines.push('Estimated quantity: ' + (fieldVal('rfq-quantity') || '—'));
-    lines.push('Destination country: ' + (fieldVal('rfq-country') || '—'));
+    lines.push('Estimated quantity / order value: ' + (fieldVal('rfq-quantity') || '—'));
+    lines.push('Destination country / city: ' + (fieldVal('rfq-country') || '—'));
     lines.push('');
     lines.push('TRADE TERMS');
     lines.push('Incoterms: ' + (fieldVal('rfq-incoterms') || 'Advise me'));
