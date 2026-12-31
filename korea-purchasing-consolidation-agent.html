@@ -70,13 +70,6 @@
     "@type": "PostalAddress",
     "addressCountry": "KR"
   },
-  "identifier": [
-    {
-      "@type": "PropertyValue",
-      "name": "Korean Business Registration Number",
-      "value": "203-25-41656"
-    }
-  ],
   "contactPoint": [
     {
       "@type": "ContactPoint",
@@ -225,7 +218,7 @@
       "name": "How do I pay for an order?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "After you approve the written quotation, Stage 1 covers 100% of the goods plus the sourcing fee via Payoneer or SWIFT bank transfer. Stage 2 is the actual shipping cost once the parcel is packed and weighed."
+        "text": "After you approve the written quotation, Stage 1 covers 100% of the goods plus the sourcing fee, paid in USD or KRW by Wise or T/T bank transfer (PayPal Goods & Services on request, buyer pays the ~5% fee). Stage 2 is the actual shipping cost once the parcel is packed and weighed."
       }
     },
     {
@@ -250,6 +243,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Commercial Invoice, Packing List, HS-code classification per line and the Korean export declaration; EU–Korea FTA or other origin declarations where the goods qualify and the required proof is in place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do payment, fees and currencies work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two-stage prepaid, shown on the written quotation before you pay: Stage 1 is 100% of the goods plus our sourcing fee; Stage 2 is the carrier’s actual shipping cost after packing and weighing. Quotes and payments are in USD or KRW, by Wise or T/T bank transfer (the buyer covers their own bank’s sending fee). PayPal Goods & Services is available on request, with the approximately 5% PayPal fee paid by the buyer. The sourcing fee depends on the item, order size and difficulty and is stated clearly in the quotation — no additional charges are added after you approve it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if an item is wrong, damaged or missing — or I need to cancel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every order is inspected unit by unit and we send photos of the items, packed carton and scale before dispatch. If a quantity is wrong, a part number does not match or an item arrives clearly damaged, email photos of the parcel, the item and the labels as soon as you notice — ideally within 7 days of delivery; we check the claim with the supplier or carrier and agree on a replacement, re-shipment or refund in writing. Transit damage is claimed through the carrier with our help. Marketplace proxy and custom purchases follow the seller’s return terms; where returns are not possible, we tell you before you pay. You can cancel free of charge at any time before Stage 1; after the supplier has been paid, cancellation depends on their return policy, and local fees already paid are not refundable."
       }
     }
   ]
@@ -370,7 +379,7 @@
 <p>Automotive parts and appliance filters are where Monti Korea started — not where we stop. If a product is made, sold or distributed in Korea, a model name, part number, Korean shopping-mall link or BOM list is enough for us to source it, inspect it, consolidate it and export it for your business. This is our purchasing and consolidation agent page: one accountable Korean desk instead of a dozen unknown sellers.</p>
 
 <h2 id="what-we-do">What a Korea purchasing &amp; consolidation agent does for you</h2>
-<p>Monti Korea is an independent Korean B2B sourcing and export desk based in South Korea (Business Reg. No. 203-25-41656). Our seven core categories — automotive OEM &amp; aftermarket parts, home-appliance genuine filters &amp; parts, power tools &amp; industrial supplies, K-beauty &amp; clinic wholesale, Korean marketplace &amp; resale proxy buying (Bunjang, KREAM, Karrot), Korean retail &amp; store proxy buying (Olive Young, Daiso) and custom Korean brand &amp; B2B sourcing — describe what we handle most often. They are <strong>not</strong> a fixed product list.</p>
+<p>Monti Korea is an independent Korean B2B sourcing and export desk based in South Korea. Our seven core categories — automotive OEM &amp; aftermarket parts, home-appliance genuine filters &amp; parts, power tools &amp; industrial supplies, K-beauty &amp; clinic wholesale, Korean marketplace &amp; resale proxy buying (Bunjang, KREAM, Karrot), Korean retail &amp; store proxy buying (Olive Young, Daiso) and custom Korean brand &amp; B2B sourcing — describe what we handle most often. They are <strong>not</strong> a fixed product list.</p>
 <ul>
   <li>industrial and machinery parts matched by model plate, drawing or part number;</li>
   <li>Korean kitchenware, household goods, stationery, pet products and lifestyle brands;</li>
@@ -385,8 +394,8 @@
 <h2 id="how-it-works">How it works: a 24-hour quote in two stages</h2>
 <ol class="mini-list">
   <li><span class="n">1</span><div><strong>Send your list.</strong> Use the RFQ form or email <a href="mailto:sales@montikorea.com">sales@montikorea.com</a> with model codes, links or a BOM list, quantity and destination country.</div></li>
-  <li><span class="n">2</span><div><strong>Written quote within 24 hours (KST).</strong> Unit price, sourcing fee, MOQ, lead time, estimated packed weight and Incoterm — FOB Korea, DAP/courier or EXW Seoul.</div></li>
-  <li><span class="n">3</span><div><strong>Stage 1 — pay goods + sourcing fee; we buy and inspect.</strong> Payoneer or SWIFT bank transfer. We buy in Korea, inspect every unit and send photos for your approval.</div></li>
+  <li><span class="n">2</span><div><strong>Written quote within 24 hours (KST).</strong> Unit price, sourcing fee, MOQ, lead time, estimated packed weight and Incoterm — FOB Korea, DAP / Courier, DDP or EXW Seoul.</div></li>
+  <li><span class="n">3</span><div><strong>Stage 1 — pay goods + sourcing fee; we buy and inspect.</strong> Wise or T/T bank transfer (USD or KRW). We buy in Korea, inspect every unit and send photos for your approval.</div></li>
   <li><span class="n">4</span><div><strong>Stage 2 — actual shipping, documents, dispatch.</strong> Packed to export standard, weighed, billed at the carrier’s actual cost, then dispatched with tracking and the full document set.</div></li>
 </ol>
 <p>Nothing is charged until you approve the written quote. Stage 1 and Stage 2 are shown separately on the same quotation — no hidden margin on freight.</p>
@@ -486,10 +495,10 @@
             <input type="checkbox" name="botcheck" id="rfq-honey" class="rfq-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="rfq-fields" id="rfq-fields">
             <h3>Your request</h3>
-            <p class="form-hint">Fields marked <span class="req">*</span> are required — include estimated quantity and destination so we can quote unit price and shipping right away. We use these details only to prepare your quotation — see our <a href="privacy.html">Privacy Policy</a>.</p>
+            <p class="form-hint">Fields marked <span class="req">*</span> are required — what you need, quantity, destination and email are enough for a quote. Everything else is optional. We use these details only to prepare your quotation — see our <a href="privacy.html">Privacy Policy</a>.</p>
             <div class="field">
-              <label for="rfq-category">Sourcing category <span class="req">*</span></label>
-              <select id="rfq-category" name="category" required>
+              <label for="rfq-category">Sourcing category</label>
+              <select id="rfq-category" name="category">
                 <option value="">Select a category…</option>
               <option value="auto">Automotive OEM &amp; Aftermarket Parts</option>
               <option value="appliance">Home Appliance Genuine Filters &amp; Parts</option>
@@ -523,6 +532,7 @@
                   <option value="Advise me" selected>Advise me</option>
                   <option value="FOB Korea">FOB Korea</option>
                   <option value="DAP / Courier">DAP / Courier</option>
+                  <option value="DDP">DDP (duty &amp; VAT included)</option>
                   <option value="EXW Seoul">EXW Seoul</option>
                 </select>
               </div>
@@ -545,8 +555,8 @@
                 <input id="rfq-company" name="company" type="text" autocomplete="organization" placeholder="Your business name">
               </div>
               <div class="field">
-                <label for="rfq-contact">Contact name <span class="req">*</span></label>
-                <input id="rfq-contact" name="contact" type="text" autocomplete="name" placeholder="Full name" required>
+                <label for="rfq-contact">Contact name</label>
+                <input id="rfq-contact" name="contact" type="text" autocomplete="name" placeholder="Full name (optional)">
               </div>
             </div>
             <div class="field">
@@ -618,7 +628,7 @@
     </details>
     <details class="faq-item">
       <summary>How do I pay for an order?</summary>
-      <div class="faq-body"><p>After you approve the written quotation, Stage 1 covers 100% of the goods plus the sourcing fee via Payoneer or SWIFT bank transfer. Stage 2 is the actual shipping cost once the parcel is packed and weighed.</p></div>
+      <div class="faq-body"><p>After you approve the written quotation, Stage 1 covers 100% of the goods plus the sourcing fee, paid in USD or KRW by Wise or T/T bank transfer (PayPal Goods &amp; Services on request, buyer pays the ~5% fee). Stage 2 is the actual shipping cost once the parcel is packed and weighed.</p></div>
     </details>
     <details class="faq-item">
       <summary>Can you consolidate orders from several Korean suppliers?</summary>
@@ -631,6 +641,14 @@
     <details class="faq-item">
       <summary>What export documents do you provide?</summary>
       <div class="faq-body"><p>Commercial Invoice, Packing List, HS-code classification per line and the Korean export declaration; EU–Korea FTA or other origin declarations where the goods qualify and the required proof is in place.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>How do payment, fees and currencies work?</summary>
+      <div class="faq-body"><p>Two-stage prepaid, shown on the written quotation before you pay: Stage 1 is 100% of the goods plus our sourcing fee; Stage 2 is the carrier’s actual shipping cost after packing and weighing. Quotes and payments are in USD or KRW, by Wise or T/T bank transfer (the buyer covers their own bank’s sending fee). PayPal Goods &amp; Services is available on request, with the approximately 5% PayPal fee paid by the buyer. The sourcing fee depends on the item, order size and difficulty and is stated clearly in the quotation — no additional charges are added after you approve it.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>What if an item is wrong, damaged or missing — or I need to cancel?</summary>
+      <div class="faq-body"><p>Every order is inspected unit by unit and we send photos of the items, packed carton and scale before dispatch. If a quantity is wrong, a part number does not match or an item arrives clearly damaged, email photos of the parcel, the item and the labels as soon as you notice — ideally within 7 days of delivery; we check the claim with the supplier or carrier and agree on a replacement, re-shipment or refund in writing. Transit damage is claimed through the carrier with our help. Marketplace proxy and custom purchases follow the seller’s return terms; where returns are not possible, we tell you before you pay. You can cancel free of charge at any time before Stage 1; after the supplier has been paid, cancellation depends on their return policy, and local fees already paid are not refundable.</p></div>
     </details>
     </div>
       </div>
@@ -658,7 +676,7 @@
   </table>
 </div>
         <p class="section-note" id="air-or-sea"><strong>Air or sea LCL.</strong> We pick the method by quantity, item and packed volume and weight — whichever of the two works out cheaper for the shipment. Small, light parts go by air with DHL, FedEx or EMS: as fast as 4–7 business days, up to about 20 days depending on the service. Bulky or heavy parts such as exhausts, bumpers or large equipment, and bulk orders, go by sea as consolidated ocean freight (LCL): about 30–50 days door to door, including inland transport. Pallet and export packing are available for LCL shipments.</p>
-        <p class="section-note">Every order ships with a Commercial Invoice, Packing List, HS-code classification per line and the Korean export declaration. Origin declarations for the <strong>EU–Korea FTA</strong>, <strong>UK–Korea FTA</strong>, <strong>KAFTA</strong>, <strong>KORUS</strong> and other agreements are prepared on request where the goods qualify. We quote FOB Korea, DAP/courier or EXW Seoul and ship by EMS (Korea Post), FedEx, DHL, air freight or sea LCL. Customs rules are general information, not legal or tax advice.</p>
+        <p class="section-note">Every order ships with a Commercial Invoice, Packing List, HS-code classification per line and the Korean export declaration. Origin declarations for the <strong>EU–Korea FTA</strong>, <strong>UK–Korea FTA</strong>, <strong>KAFTA</strong>, <strong>KORUS</strong> and other agreements are prepared on request where the goods qualify. We quote FOB Korea, DAP / Courier, DDP or EXW Seoul and ship by EMS (Korea Post), FedEx, DHL, air freight or sea LCL. Customs rules are general information, not legal or tax advice.</p>
         <p class="section-note"><a class="text-link" href="guides/eu-small-batch-korea-b2b-import-guide.html">EU import guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> &nbsp;·&nbsp; <a class="text-link" href="guides/korean-cosmetics-kbeauty-b2b-wholesale-guide.html">K-beauty wholesale guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> &nbsp;·&nbsp; <a class="text-link" href="guides/korea-power-tools-industrial-b2b-sourcing.html">Power tools guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> &nbsp;·&nbsp; <a class="text-link" href="guides/korea-product-sourcing-agent-b2b-guide.html">Korea sourcing agent guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </section>
@@ -768,7 +786,7 @@
           <ul class="footer-contact">
             <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span><a href="mailto:sales@montikorea.com">sales@montikorea.com</a></li>
             <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>South Korea</span></li>
-            <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 8 7.5 9.4 4.5-1.4 7.5-5 7.5-9.4V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg></span><span>Monti Korea · Business Reg. No. <strong>203-25-41656</strong></span></li>
+            <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 8 7.5 9.4 4.5-1.4 7.5-5 7.5-9.4V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg></span><span>Monti Korea · Registered Korean business<br><span class="muted">Registration copy available on request</span></span></li>
             <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h3.3l1.6-2.5h7.2L17.2 8h3.3v11h-17V8Z"/><circle cx="12" cy="13.2" r="3.3"/></svg></span><span>Unit-by-unit inspection in Korea<br><span class="muted">Full export documents with every shipment</span></span></li>
           </ul>
         </div>
@@ -780,7 +798,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Monti Korea. All rights reserved. · <a href="privacy.html">Privacy Policy</a> · <button type="button" class="footer-link-btn" id="cookie-settings-btn">Cookie settings</button></span>
-        <span>South Korea · Business Reg. No. 203-25-41656</span>
+        <span>South Korea · Registered Korean business</span>
         <span>24h written quote (KST) · Full export documents</span>
       </div>
     </div>
