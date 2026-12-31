@@ -375,6 +375,19 @@
         <p>We check and photograph every unit, bill shipping at actual cost and dispatch with documents.</p>
       </article>
         </div>
+        <details class="example-quote">
+        <summary>Example quote breakdown (Example only)</summary>
+        <div class="example-quote-body">
+          <p class="example-quote-note"><strong>Example only:</strong> sample structure for an imaginary order, not a real quote or customer case.</p>
+          <dl class="example-quote-list">
+            <div><dt>Goods cost (verified Korean listing)</dt><dd>e.g. USD 420</dd></div>
+            <div><dt>Sourcing fee (confirmed before payment)</dt><dd>Quoted per order</dd></div>
+            <div><dt>Estimated shipping range (where available)</dt><dd>Shared before payment</dd></div>
+            <div><dt>Final shipping (billed after packing)</dt><dd>Actual weight and dimensions</dd></div>
+          </dl>
+          <p class="example-quote-foot">Your written quote shows these same lines for your order.</p>
+        </div>
+      </details>
       </div>
     </section>
 
@@ -413,6 +426,7 @@
           <h2 id="rfq-title">Send your part list — initial response within 1 business day (KST).</h2>
           <p class="lead">Choose a category, then paste part numbers, model names or your BOM list with quantities and your destination country. Submit the form and your request goes straight to our desk — initial response within 1 business day (KST).</p>
         </div>
+        <p class="rfq-trust-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3 8 7.5 9.4 4.5-1.4 7.5-5 7.5-9.4V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/></svg><span>Korea-based sourcing desk</span></p>
         <div class="rfq-grid">
           <form class="rfq-form" id="rfq-form" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="2b30b525-b542-471d-aa86-59e840929cba">
@@ -505,12 +519,12 @@
             </div>
             <div class="form-submit">
               <button type="submit" class="btn btn-primary btn-lg" id="rfq-submit">Send RFQ Request</button>
-              <span class="form-submit-note">Sent directly to our desk at sales@montikorea.com · initial response within 1 business day (KST, Mon–Fri).</span>
+              <span class="form-submit-note">Sent directly to our desk · initial response within 1 business day (KST, Mon–Fri).</span>
             </div>
             <div class="form-status" id="rfq-status" role="alert" hidden></div>
             <div class="form-foot">
               <button type="button" class="btn btn-ghost btn-sm" id="rfq-reset">Clear form</button>
-              <span class="direct">Prefer to write directly? <a href="mailto:sales@montikorea.com">sales@montikorea.com</a></span>
+              <span class="direct">Prefer email? <a href="mailto:sales@montikorea.com">sales@montikorea.com</a></span>
             </div>
             </div>
             <div class="rfq-success" id="rfq-success" role="status" aria-live="polite" hidden>
