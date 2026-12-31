@@ -414,7 +414,7 @@ details.fits summary:hover { text-decoration: underline; text-underline-offset: 
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy-950); color: #b6c6d5; padding: 64px 0 30px; }
-.footer-grid { display: grid; grid-template-columns: 1.45fr 0.8fr 1.05fr 1fr 1.2fr; gap: 30px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.footer-grid { display: grid; grid-template-columns: 1.45fr 0.8fr 1.05fr 1.2fr; gap: 30px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .footer-brand .brand-name { color: #fff; }
 .footer-brand .brand-sub { color: #7f95a8; }
 .footer-brand p { margin-top: 16px; font-size: 0.86rem; line-height: 1.65; color: #93a8ba; max-width: 36ch; }

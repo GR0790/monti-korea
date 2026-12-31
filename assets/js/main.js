@@ -94,7 +94,8 @@
     lines.push(itemText || '(list your part numbers, model names or BOM here)');
     lines.push('');
     lines.push('QUANTITY & DESTINATION');
-    lines.push('Estimated quantity / order value: ' + (fieldVal('rfq-quantity') || '—'));
+    lines.push('Estimated quantity: ' + (fieldVal('rfq-quantity') || '—'));
+    lines.push('Target budget / order value: ' + (fieldVal('rfq-budget') || '—'));
     lines.push('Destination country / city: ' + (fieldVal('rfq-country') || '—'));
     lines.push('');
     lines.push('TRADE TERMS');
@@ -256,6 +257,7 @@
       category: categoryLabel() || '—',
       items: itemsTextarea ? itemsTextarea.value.trim() : '',
       quantity: fieldVal('rfq-quantity'),
+      budget: fieldVal('rfq-budget'),
       destination_country: fieldVal('rfq-country'),
       incoterms: fieldVal('rfq-incoterms'),
       shipping_method: fieldVal('rfq-shipping'),
