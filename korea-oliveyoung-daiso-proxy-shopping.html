@@ -247,10 +247,26 @@
     },
     {
       "@type": "Question",
-      "name": "What if an item is wrong, damaged or missing — or I need to cancel?",
+      "name": "Before quote approval — can I change or cancel my request?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every order is inspected unit by unit and we send photos of the items, packed carton and scale before dispatch. If a quantity is wrong, a part number does not match or an item arrives clearly damaged, email photos of the parcel, the item and the labels as soon as you notice — ideally within 7 days of delivery; we check the claim with the supplier or carrier and agree on a replacement, re-shipment or refund in writing. Transit damage is claimed through the carrier with our help. Marketplace proxy and custom purchases follow the seller’s return terms; where returns are not possible, we tell you before you pay. You can cancel free of charge at any time before Stage 1; after the supplier has been paid, cancellation depends on their return policy, and local fees already paid are not refundable."
+        "text": "Yes, at no cost. Nothing is charged until you approve the written quotation, so you can add items, change quantities or cancel the request at any time before Stage 1 payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "After purchase, before dispatch — what if I cancel or the item cannot be sourced?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once Stage 1 is paid and the Korean supplier is paid or the item is bought, cancellation depends on the supplier’s return or cancellation policy. If the supplier accepts a return, the goods amount is refunded after deducting any restocking, local delivery or platform fee already paid. Custom-ordered and secondhand marketplace items are usually non-returnable — if so, we tell you before you buy. If we cannot source the item, your Stage 1 payment is refunded in full."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "After dispatch — what if an item is wrong, damaged or missing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every order is inspected unit by unit and we send photos of the items, packed carton and scale before dispatch. If a quantity is wrong, a part number does not match or an item arrives clearly damaged, email photos of the parcel, the item and the labels as soon as you notice — ideally within 7 days of delivery; we check the claim with the supplier or carrier and agree on a replacement, re-shipment or refund in writing. Transit damage is claimed through the carrier with our help."
       }
     }
   ]
@@ -515,9 +531,9 @@
               </select>
             </div>
             <div class="field">
-              <label for="rfq-items">Part numbers / model names / BOM list <span class="req">*</span></label>
-              <textarea id="rfq-items" name="items" rows="7" placeholder="Olive Young — product name / link, option, qty (e.g. serum 30 ml, 20 pcs)&#10;Daiso — product name or shelf photo, qty&#10;Destination country" required></textarea>
-              <span class="sub" id="rfq-list-hint">One line per item: part number or model name / description, quantity — or paste a BOM list or Korean store links.</span>
+              <label for="rfq-items">Store link or product list <span class="req">*</span></label>
+              <textarea id="rfq-items" name="items" rows="7" placeholder="Olive Young — product name / link, option, qty&#10;(e.g. serum 30 ml, 20 pcs · minimum expiry 18 months)&#10;Daiso — product name or shelf photo, qty · Destination country / city" required></textarea>
+              <span class="sub" id="rfq-list-hint">Paste the store link or product name with quantity, option and any minimum expiry date — one line per item.</span>
             </div>
             <div class="form-row">
               <div class="field">
@@ -536,7 +552,7 @@
                   <option value="Advise me" selected>Advise me</option>
                   <option value="FOB Korea">FOB Korea</option>
                   <option value="DAP / Courier">DAP / Courier</option>
-                  <option value="DDP">DDP (duty &amp; VAT included)</option>
+                  <option value="DDP">DDP (where available — scope confirmed in quote)</option>
                   <option value="EXW Seoul">EXW Seoul</option>
                 </select>
               </div>
@@ -647,8 +663,16 @@
       <div class="faq-body"><p>Two-stage prepaid, shown on the written quotation before you pay: Stage 1 is 100% of the goods plus our sourcing fee; Stage 2 is the carrier’s actual shipping cost after packing and weighing. Quotes and payments are in USD or KRW, by Wise or T/T bank transfer (the buyer covers their own bank’s sending fee). PayPal Goods &amp; Services is available on request, with the approximately 5% PayPal fee paid by the buyer. The sourcing fee depends on the item, order size and difficulty and is stated clearly in the quotation — no additional charges are added after you approve it.</p></div>
     </details>
     <details class="faq-item">
-      <summary>What if an item is wrong, damaged or missing — or I need to cancel?</summary>
-      <div class="faq-body"><p>Every order is inspected unit by unit and we send photos of the items, packed carton and scale before dispatch. If a quantity is wrong, a part number does not match or an item arrives clearly damaged, email photos of the parcel, the item and the labels as soon as you notice — ideally within 7 days of delivery; we check the claim with the supplier or carrier and agree on a replacement, re-shipment or refund in writing. Transit damage is claimed through the carrier with our help. Marketplace proxy and custom purchases follow the seller’s return terms; where returns are not possible, we tell you before you pay. You can cancel free of charge at any time before Stage 1; after the supplier has been paid, cancellation depends on their return policy, and local fees already paid are not refundable.</p></div>
+      <summary>Before quote approval — can I change or cancel my request?</summary>
+      <div class="faq-body"><p>Yes, at no cost. Nothing is charged until you approve the written quotation, so you can add items, change quantities or cancel the request at any time before Stage 1 payment.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>After purchase, before dispatch — what if I cancel or the item cannot be sourced?</summary>
+      <div class="faq-body"><p>Once Stage 1 is paid and the Korean supplier is paid or the item is bought, cancellation depends on the supplier’s return or cancellation policy. If the supplier accepts a return, the goods amount is refunded after deducting any restocking, local delivery or platform fee already paid. Custom-ordered and secondhand marketplace items are usually non-returnable — if so, we tell you before you buy. If we cannot source the item, your Stage 1 payment is refunded in full.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>After dispatch — what if an item is wrong, damaged or missing?</summary>
+      <div class="faq-body"><p>Every order is inspected unit by unit and we send photos of the items, packed carton and scale before dispatch. If a quantity is wrong, a part number does not match or an item arrives clearly damaged, email photos of the parcel, the item and the labels as soon as you notice — ideally within 7 days of delivery; we check the claim with the supplier or carrier and agree on a replacement, re-shipment or refund in writing. Transit damage is claimed through the carrier with our help.</p></div>
     </details>
     </div>
       </div>
@@ -676,7 +700,7 @@
   </table>
 </div>
         <p class="section-note" id="air-or-sea"><strong>Air or sea LCL.</strong> We pick the method by quantity, item and packed volume and weight — whichever of the two works out cheaper for the shipment. Small, light parts go by air with DHL, FedEx or EMS: as fast as 4–7 business days, up to about 20 days depending on the service. Bulky or heavy parts such as exhausts, bumpers or large equipment, and bulk orders, go by sea as consolidated ocean freight (LCL): about 30–50 days door to door, including inland transport. Pallet and export packing are available for LCL shipments.</p>
-        <p class="section-note">Every order ships with a Commercial Invoice, Packing List, HS-code classification per line and the Korean export declaration. Origin declarations for the <strong>EU–Korea FTA</strong>, <strong>UK–Korea FTA</strong>, <strong>KAFTA</strong>, <strong>KORUS</strong> and other agreements are prepared on request where the goods qualify. We quote FOB Korea, DAP / Courier, DDP or EXW Seoul and ship by EMS (Korea Post), FedEx, DHL, air freight or sea LCL. Customs rules are general information, not legal or tax advice.</p>
+        <p class="section-note">Every order ships with a Commercial Invoice, Packing List, HS-code classification per line and the Korean export declaration. Origin declarations for the <strong>EU–Korea FTA</strong>, <strong>UK–Korea FTA</strong>, <strong>KAFTA</strong>, <strong>KORUS</strong> and other agreements are prepared on request where the goods qualify. We quote FOB Korea, DAP / Courier, DDP (where available) or EXW Seoul and ship by EMS (Korea Post), FedEx, DHL, air freight or sea LCL. Customs rules are general information, not legal or tax advice.</p>
         <p class="section-note"><a class="text-link" href="guides/eu-small-batch-korea-b2b-import-guide.html">EU import guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> &nbsp;·&nbsp; <a class="text-link" href="guides/korean-cosmetics-kbeauty-b2b-wholesale-guide.html">K-beauty wholesale guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> &nbsp;·&nbsp; <a class="text-link" href="guides/korea-power-tools-industrial-b2b-sourcing.html">Power tools guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> &nbsp;·&nbsp; <a class="text-link" href="guides/korea-product-sourcing-agent-b2b-guide.html">Korea sourcing agent guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </section>

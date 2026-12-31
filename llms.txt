@@ -47,7 +47,7 @@
 ## Shipping, documents & destination regions
 
 - Every order: Commercial Invoice, Packing List, HS-code classification per line, Korean export declaration; origin declarations (EU–Korea FTA, UK–Korea FTA, KAFTA, KORUS, CKFTA, Korea–UAE CEPA) on request where the goods qualify.
-- Incoterms: FOB Korea, DAP / Courier, DDP (case by case) or EXW Seoul. Shipping: air (DHL, FedEx, EMS) for small, light parts — 4–7 business days at the fastest, up to about 20 days depending on the service; sea LCL (consolidated ocean freight) for bulky or heavy parts and bulk orders — about 30–50 days door to door, including inland transport. We quote whichever of the two works out cheaper for the quantity, items and packed volume and weight.
+- Incoterms: FOB Korea, DAP / Courier, DDP (where available — duty/tax scope confirmed in the quote) or EXW Seoul. Shipping: air (DHL, FedEx, EMS) for small, light parts — 4–7 business days at the fastest, up to about 20 days depending on the service; sea LCL (consolidated ocean freight) for bulky or heavy parts and bulk orders — about 30–50 days door to door, including inland transport. We quote whichever of the two works out cheaper for the quantity, items and packed volume and weight.
 - Regions covered: European Union (EORI, import VAT, GPSR, CE), United Kingdom (UK EORI, UKCA, SCPN), Middle East / UAE & GCC (MOHAP, SFDA, GCC conformity), Australia & New Zealand (AICIS, RCM, EPA group standards), North America (FDA, FCC/UL, Canada CNF).
 
 ## Contact & business details
