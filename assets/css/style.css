@@ -686,6 +686,8 @@ details.fits summary:hover { text-decoration: underline; text-underline-offset: 
 .trust-link { margin-top: auto; padding-top: 4px; }
 .chip-appliance { background: #e3f4f4; color: #0d5f66; }
 .chip-beauty { background: #fbeaf2; color: #8a2a5c; }
+.chip-marketplace { background: #f3e8ff; color: #6b21a8; }
+.chip-retail { background: #ffedd5; color: #9a3412; }
 .hero-facts a { text-decoration: underline; text-underline-offset: 2px; }
 .hero-facts a:hover { color: var(--emerald-700); }
 .cat-jump { border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); background: #fff; }

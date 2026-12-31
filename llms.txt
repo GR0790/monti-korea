@@ -8,11 +8,13 @@
 - [Home Appliance Genuine Filters & Parts](https://montikorea.com/catalog.html#cat-appliance): Genuine Samsung and LG filters and OEM consumables — generation, model code and set quantities checked before quoting so the right filter arrives. Typical buyers: Appliance parts resellers, e-commerce sellers, property managers and rental operators. MOQ & consolidation: From 4 pcs per part number · filters are bulky, so mixed cartons are consolidated to cut volumetric weight.
 - [Power Tools & Industrial Supplies](https://montikorea.com/catalog.html#cat-tools): Korea-spec cordless and corded tools, bare tools, replacement parts and workshop consumables at Korean shelf prices. Typical buyers: Tool distributors, workshops, construction suppliers and online tool sellers. MOQ & consolidation: From 4 pcs per part number · bare-tool and kit SKUs quoted separately · mixed cartons OK.
 - [K-Beauty & Clinic Wholesale](https://montikorea.com/catalog.html#cat-beauty): Korean dermatology and aesthetic-clinic skincare lines and professional salon products — quoted with an export-ready HS code and commercial invoice. Typical buyers: Clinic and spa suppliers, cosmetics distributors, salon chains and beauty e-commerce retailers. MOQ & consolidation: Case quantities set by the brand · confirmed in your quote · mixed-SKU cartons consolidated.
+- [Korean Marketplace & Resale Proxy Buying](https://montikorea.com/catalog.html#cat-marketplace): Item search and proxy buying from Korean marketplaces — Bunjang, KREAM and Karrot (Daangn) Market: we find the listing, message the seller in Korean, buy locally, inspect, repack and export. Typical buyers: Sneaker, streetwear, camera and collectible resellers, overseas collectors and online sellers hunting Korea-only listings. MOQ & consolidation: 1 item per listing · Korean seller contact, local hand-over and inspection included · multi-seller purchases consolidated.
+- [Korean Retail & Store Proxy Buying](https://montikorea.com/catalog.html#cat-retail): Store and online-only retail runs — Olive Young, Daiso Korea and other Korea-only stores and brands: limited editions, online exclusives and bulk or mixed orders bought locally and exported. Typical buyers: Beauty and lifestyle resellers, group buyers, online sellers and overseas buyers who need Korea-only retail items. MOQ & consolidation: 1 item per store listing · store runs and online orders · bulk, mixed-store and limited-edition orders consolidated.
 - [Custom Korean Brand & B2B Sourcing](https://montikorea.com/catalog.html#cat-custom): Anything made or distributed in Korea — send a part number, a product URL or a BOM list and we check availability, export eligibility and price. Typical buyers: Brand owners, importers, procurement teams and online sellers testing a new line. MOQ & consolidation: Depends on the item and supplier · confirmed per line · mixed cartons consolidated.
 
 ## Any Korean-made product — custom sourcing
 
-- [Custom Korean Brand & B2B Sourcing](https://montikorea.com/catalog.html#cat-custom): The five categories above are not a fixed product list. Send a model name, part number, Korean shopping-mall link (Coupang, Naver, brand store), manufacturer page, BOM list or nameplate photo, and we check availability, export eligibility and price, then buy, inspect, consolidate and export the goods.
+- [Custom Korean Brand & B2B Sourcing](https://montikorea.com/catalog.html#cat-custom): The seven categories above are not a fixed product list. Send a model name, part number, Korean shopping-mall link (Coupang, Naver, brand store), manufacturer page, BOM list or nameplate photo, and we check availability, export eligibility and price, then buy, inspect, consolidate and export the goods.
 
 ## Dedicated B2B sourcing pages
 
@@ -21,6 +23,8 @@
 - [K-Beauty & Aesthetic Clinic Wholesale Sourcing from Korea](https://montikorea.com/k-beauty-clinic-wholesale-korea.html): Wholesale Korean clinic skincare and K-beauty lines for clinics, salons and distributors — MOQ, batch/expiry checks and export documents.
 - [Korean Power Tools & Industrial Equipment B2B Sourcing](https://montikorea.com/korean-power-tools-industrial-sourcing.html): Korea-spec Milwaukee, Makita, DeWalt and Bosch tools, bare tools, batteries and industrial equipment — model-code verified and export-packed.
 - [Korea Purchasing & Consolidation Agent — Any Product, BOM or URL](https://montikorea.com/korea-purchasing-consolidation-agent.html): All-category Korea purchasing and consolidation agent — send a BOM list, product URL or part number for a 24h quote, inspection and one consolidated shipment.
+- [Bunjang, KREAM & Karrot Market Proxy Buying (Korean Resale)](https://montikorea.com/korea-bunjang-kream-karrot-proxy-buying.html): Proxy buying and item search from Bunjang, KREAM and Karrot (Daangn) Market — Korean seller contact, local purchase, inspection and export.
+- [Olive Young, Daiso & Korean Store Proxy Buying](https://montikorea.com/korea-oliveyoung-daiso-proxy-shopping.html): Proxy shopping from Olive Young, Daiso Korea and other Korea-only retail stores — store runs, online exclusives, expiry checks and export.
 
 ## Sourcing guides
 
@@ -34,7 +38,7 @@
 ## Key pages
 
 - [Home](https://montikorea.com/): Korean B2B sourcing and export desk overview, how it works, FAQ.
-- [Sourcing Categories & Capabilities](https://montikorea.com/catalog.html): five detailed sourcing categories, capabilities and quotation scope.
+- [Sourcing Categories & Capabilities](https://montikorea.com/catalog.html): seven detailed sourcing categories, capabilities and quotation scope.
 - [Request a Quote (24h RFQ)](https://montikorea.com/index.html#rfq): send part numbers, model codes, Korean store links or a BOM list with quantity and destination country.
 - [How it works](https://montikorea.com/index.html#how-it-works): two-stage upfront quote — Stage 1 goods + sourcing fee, Stage 2 actual shipping after packing and weighing.
 - [Export FAQ](https://montikorea.com/index.html#faq): MOQ, payment, inspection photos, export documents, duties and shipping.
